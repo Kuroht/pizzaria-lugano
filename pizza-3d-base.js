@@ -111,7 +111,7 @@ function addLights(scene) {
   const mainLight = new THREE.DirectionalLight(0xfff0d8, 1.5);
   mainLight.position.set(3, 7, 3);
   mainLight.castShadow = true;
-  const shadowSize = IS_HIGH_QUALITY ? 2048 : 1024; // sharper shadows on computers
+  const shadowSize = getPizzaQuality().shadowMapSize; // sharper shadows on strong devices
   mainLight.shadow.mapSize.set(shadowSize, shadowSize);
   // The area the shadows are calculated for (just around the pizza).
   mainLight.shadow.camera.left = -3.2;

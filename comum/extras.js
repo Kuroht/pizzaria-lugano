@@ -105,41 +105,26 @@ function showNamedPizzas() {
   }).join("");
 }
 
-// Loads script files one after the other (each 3D file needs the ones before it).
-function loadScriptsInOrder(sources) {
-  return sources.reduce((previous, source) => previous.then(() => new Promise((resolve, reject) => {
-    const script = document.createElement("script");
-    script.src = source;
-    script.onload = resolve;
-    script.onerror = reject;
-    document.body.appendChild(script);
-  })), Promise.resolve());
-}
-
-// The 3D pizza is heavy, so it only loads when its box is about to scroll into view.
-// If anything fails, the photo inside the box simply stays.
+// The 3D pizza is heavy: wait until the page is idle, then until its box is about to
+// scroll into view. If anything fails, the photo inside the box simply stays.
 function start3dPreview() {
   const container = document.getElementById("pizza-preview");
   if (!container || !("IntersectionObserver" in window)) return;
 
-  const pizza3dFiles = [
-    "https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js",
-    "../pizza-art.js", "../pizza-3d-textures.js", "../pizza-3d-shapes.js", "../pizza-3d-textures-toppings.js",
-    "../pizza-3d-makers-meat.js", "../pizza-3d-makers-veg.js", "../pizza-3d-pieces.js", "../pizza-3d-base.js",
-    "../pizza-3d-melt.js", "../pizza-3d-steam.js", "../pizza-3d-slice.js", "../pizza-3d-spin.js", "../pizza-3d.js",
-  ];
-
-  const observer = new IntersectionObserver((entries) => {
-    if (!entries[0].isIntersecting) return;
-    observer.disconnect();
-    loadScriptsInOrder(pizza3dFiles).then(() => {
-      const pizza = createPizza3d(container, { allowDrag: true, float: true });
-      if (!pizza) return;
-      container.classList.add("is-3d");
-      pizza.update(pizzaList.find((item) => item.number === 7).ingredients, []);
-    }).catch(() => { /* no internet or no WebGL: keep the photo */ });
-  }, { rootMargin: "300px" });
-  observer.observe(container);
+  whenPageIsIdle().then(() => {
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries[0].isIntersecting) return;
+      observer.disconnect();
+      if (getPizzaQuality().tier === "none") return;
+      loadPizza3dFiles().then(() => {
+        const pizza = createPizza3d(container, { allowDrag: true, float: true });
+        if (!pizza) return;
+        container.classList.add("is-3d");
+        pizza.update(pizzaList.find((item) => item.number === 7).ingredients, []);
+      }).catch(() => { /* no internet or no WebGL: keep the photo */ });
+    }, { rootMargin: "300px" });
+    observer.observe(container);
+  });
 }
 
 drawSeals();

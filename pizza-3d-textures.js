@@ -1,10 +1,6 @@
 // Paints the 3D pizza's textures on hidden canvases, so no image files are needed.
 // Each function returns a three.js texture.
 
-// Computers get bigger, sharper textures (and shadows, see pizza-3d-base.js); phones keep
-// smaller ones so they stay fast.
-const IS_HIGH_QUALITY = window.matchMedia("(min-width: 900px)").matches;
-
 function randomBetween(min, max) {
   return min + Math.random() * (max - min);
 }
@@ -45,7 +41,7 @@ function randomPointInCircle(centerX, centerY, radius) {
 // Melted cheese seen from above: golden base, pale mozzarella pools, browned oven bubbles,
 // and a wobbly edge. Outside the edge is transparent, so the sauce shows through.
 function createCheeseTexture() {
-  const size = IS_HIGH_QUALITY ? 2048 : 1024;
+  const size = getPizzaQuality().cheeseTextureSize;
   const middle = size / 2;
   const { canvas, context } = createCanvas(size, size);
 
@@ -96,8 +92,9 @@ function createSauceTexture() {
 // The crust, wrapped around the rim. Top to bottom of the canvas follows the crust's shape:
 // underneath → outer side → top of the rim (darkest, charred spots) → inner slope.
 function createCrustTexture() {
-  const width = IS_HIGH_QUALITY ? 2048 : 1024;
-  const height = IS_HIGH_QUALITY ? 512 : 256;
+  const quality = getPizzaQuality();
+  const width = quality.crustTextureWidth;
+  const height = quality.crustTextureHeight;
   const scale = width / 1024; // spots and dust grow with the canvas, so it looks the same, only sharper
   const { canvas, context } = createCanvas(width, height);
 

@@ -25,6 +25,7 @@
 }
 
 #builder-art {
+  position: relative; /* the 3D canvas sits on top of the 2D drawing while it fades in */
   width: min(440px, 100%);
   aspect-ratio: 1;
   margin: 0 auto;
@@ -42,9 +43,9 @@
   font-weight: 700;
 }
 
-/* Only shown when the 3D pizza is working (../builder.js adds .is-3d) */
+/* Only shown when the 3D pizza is working (../builder-3d.js adds .is-3d) */
 .drag-hint {
-  display: none;
+  visibility: hidden; /* keeps its space, so the page does not jump when 3D arrives */
   margin: 10px 0 0;
   color: #f1e8da;
   font-size: 0.85rem;
@@ -53,7 +54,7 @@
 }
 
 .builder-art-wrap.is-3d .drag-hint {
-  display: block;
+  visibility: visible;
 }
 
 .pizza-canvas {
@@ -266,6 +267,24 @@
 
   .pizza-art .piece,
   .pizza-art .topping.leaving .piece {
+    animation: none;
+  }
+}
+
+/* The 3D pizza fades in over the 2D drawing, so the swap is smooth. */
+@keyframes canvas-fade-in {
+  from { opacity: 0; }
+}
+
+#builder-art .pizza-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  animation: canvas-fade-in 0.4s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #builder-art .pizza-canvas {
     animation: none;
   }
 }

@@ -38,9 +38,8 @@ function readChoices() {
   return { keptList, removedList, chosenExtras };
 }
 
-// Use the 3D pizza when possible; otherwise fall back to the 2D drawing.
-const pizza3d = createPizza3d(artElement, { allowDrag: true, float: false });
-if (pizza3d) artElement.parentElement.classList.add("is-3d"); // shows the "drag to rotate" hint
+// The 2D drawing always shows first. builder-3d.js sets pizza3d once the 3D pizza is ready.
+let pizza3d = null;
 
 // Makes the pizza (3D or 2D) match the ticked boxes.
 function drawPizza(keptList, chosenExtras) {
@@ -105,3 +104,4 @@ pizzaSelect.addEventListener("change", () => {
 });
 ingredientOptions.addEventListener("change", updateBuilder);
 extraOptions.addEventListener("change", updateBuilder);
+startBuilder3d();
