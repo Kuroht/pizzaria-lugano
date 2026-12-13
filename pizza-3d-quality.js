@@ -1,8 +1,20 @@
 // Decides how detailed the 3D pizza is, in ONE place. No three.js needed here.
-// "light" = today's phone numbers, "full" = today's computer numbers.
+// "light" = today's phone numbers (and cost). "full" = today's computer numbers plus the extras:
+// surfaceTextureSize = bump/shine map size (0 = none), useRoomReflections = shiny reflections,
+// cheeseRadialSegments = rings in the bumpy cheese mesh (0 = flat disc), crustSegments = crust
+// smoothness, crustBubbles = air bubbles in the crust.
+const LIGHT_SETTINGS = {
+  cheeseTextureSize: 1024, crustTextureWidth: 1024, crustTextureHeight: 256, shadowMapSize: 1024, maxPixelRatio: 1.5,
+  surfaceTextureSize: 0, useRoomReflections: false, cheeseRadialSegments: 0, crustSegments: 96, crustBubbles: false,
+};
 const PIZZA_QUALITY_SETTINGS = {
-  light: { cheeseTextureSize: 1024, crustTextureWidth: 1024, crustTextureHeight: 256, shadowMapSize: 1024, maxPixelRatio: 1.5 },
-  full: { cheeseTextureSize: 2048, crustTextureWidth: 2048, crustTextureHeight: 512, shadowMapSize: 2048, maxPixelRatio: 2 },
+  light: LIGHT_SETTINGS,
+  // A strong phone: the light textures, plus small surface maps and the reflections.
+  fullSmallScreen: { ...LIGHT_SETTINGS, surfaceTextureSize: 512, useRoomReflections: true, cheeseRadialSegments: 24, crustBubbles: true },
+  full: {
+    cheeseTextureSize: 2048, crustTextureWidth: 2048, crustTextureHeight: 512, shadowMapSize: 2048, maxPixelRatio: 2,
+    surfaceTextureSize: 1024, useRoomReflections: true, cheeseRadialSegments: 40, crustSegments: 192, crustBubbles: true,
+  },
 };
 
 let cachedPizzaQuality = null;
@@ -55,15 +67,20 @@ function readTierFromUrl() {
   return ["full", "light", "none"].includes(wanted) ? wanted : null;
 }
 
+// Which table of numbers goes with a tier (and the screen size).
+function pickSettings(tier, isSmallScreen) {
+  if (tier !== "full") return PIZZA_QUALITY_SETTINGS.light;
+  return isSmallScreen ? PIZZA_QUALITY_SETTINGS.fullSmallScreen : PIZZA_QUALITY_SETTINGS.full;
+}
+
 // Returns { tier, ...settings }. Worked out once, then remembered.
-// Small screens always get the light numbers, even on a "full" tier, so the look
-// stays exactly as it was before (phones used to get the phone settings).
+// Small screens never get the big textures, even on a "full" tier (phones used to get the
+// phone settings), so they get the "fullSmallScreen" table.
 function getPizzaQuality() {
   if (cachedPizzaQuality) return cachedPizzaQuality;
   const device = readDeviceInfo();
   const tier = readTierFromUrl() || chooseQualityTier(device);
-  const useFullSettings = tier === "full" && !device.isSmallScreen;
-  const settings = useFullSettings ? PIZZA_QUALITY_SETTINGS.full : PIZZA_QUALITY_SETTINGS.light;
+  const settings = pickSettings(tier, device.isSmallScreen);
   cachedPizzaQuality = { tier, ...settings };
   return cachedPizzaQuality;
 }

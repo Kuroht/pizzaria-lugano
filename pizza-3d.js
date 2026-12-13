@@ -19,11 +19,11 @@ function createPizza3d(container, settings) {
   container.appendChild(canvas);
 
   // Camera looks down at the pizza (on its board) at an angle.
-  const scene = new THREE.Scene();
+  const scene = createScene(renderer, quality);
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
-  camera.position.set(0, 6.3, 5.6);
+  camera.position.set(0, 5.6, 5.7); // lower and closer: the crust height and cheese shine read
   camera.lookAt(0, -0.2, 0);
-  const flickerOvenGlow = addLights(scene);
+  const lights = addLights(scene, quality);
 
   // The banner pizza has a slice cut out that lifts up (see pizza-3d-slice.js).
   const useSlicePull = settings.slicePull && !reduceMotion;
@@ -80,13 +80,14 @@ function createPizza3d(container, settings) {
     }
     if (slicePull) slicePull.update(seconds);
     if (steam) steam.update(seconds, pizzaGroup.position.y);
-    if (!reduceMotion) flickerOvenGlow(seconds);
+    if (!reduceMotion) lights.updateOvenGlow(seconds);
     toppingMotion.animate(now);
     fadeLayers();
     renderer.render(scene, camera);
   }
   requestAnimationFrame(renderFrame);
   startDebugLog(renderer, quality, performance.now() - startTime);
+  protectSlowDevices(renderer, quality);
 
   // Makes the pizza match a list of ingredients: new toppings drop in one after another,
   // removed ones lift away. keptList = the pizza's own ingredients still ticked.

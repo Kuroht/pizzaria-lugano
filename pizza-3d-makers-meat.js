@@ -32,7 +32,7 @@ const meatMakers = {
   prosciutto: { count: 7, make: () => ({ object: makeMesh(sharedShape("prosciutto", () => makeRibbon(0.5, 0.16, 2.5, 0.04)), texturedMaterial("prosciutto", createProsciuttoTexture, { roughness: 0.4, side: THREE.DoubleSide })), height: 0.04 }) },
 
   // Fiambre: pale pink square slices with soft folds.
-  ham: { count: 6, make: () => ({ object: makeMesh(sharedShape("ham", () => makeFoldedSheet(0.36)), getMaterial("#e88f88", { roughness: 0.5, side: THREE.DoubleSide })), height: 0.035 }) },
+  ham: { count: 6, make: () => ({ object: makeMesh(sharedShape("ham", () => makeFoldedSheet(0.36)), texturedMaterial("ham", createHamTexture, { roughness: 0.5, side: THREE.DoubleSide })), height: 0.035 }) },
 
   // Carne de bife: dark grilled strips.
   steak: { count: 12, make: () => ({ object: makeMesh(sharedShape("steak", () => new THREE.BoxGeometry(0.28, 0.035, 0.07)), getMaterial("#6a3a24", { roughness: 0.55 })), height: 0.02 }) },
@@ -46,7 +46,7 @@ const meatMakers = {
   // Frango: pale cubes with a golden, roasted top.
   chicken: { count: 12, make: () => {
     const side = getMaterial("#e2b88a", { roughness: 0.6 });
-    const top = getMaterial("#b8752f", { roughness: 0.5 });
+    const top = texturedMaterial("chickenTop", createChickenTexture, { roughness: 0.5 });
     return { object: makeMesh(sharedShape("chicken", () => new THREE.BoxGeometry(0.15, 0.08, 0.12)), [side, side, top, side, side, side]), height: 0.035 };
   } },
 
@@ -108,13 +108,6 @@ const meatMakers = {
   // Molho de tomate (as an extra): glossy red drizzles on top.
   sauceDrops: { count: 8, make: () => ({ object: makeMesh(sharedShape("sauceDrops", () => new THREE.SphereGeometry(0.15, 16, 10).scale(1, 0.08, 0.8)), getMaterial("#b83220", { roughness: 0.25 }), false), height: 0.01 }) },
 
-  // Ovo: fried egg with a wobbly white and a shiny, slightly raised yolk.
-  egg: { count: 1, make: () => {
-    const egg = new THREE.Group();
-    egg.add(makeMesh(sharedShape("eggWhite", () => makeWobblyDisc(0.45, 0.25, "egg")), getMaterial("#fbf8f0", { roughness: 0.3, side: THREE.DoubleSide })));
-    const yolk = makeMesh(sharedShape("yolk", () => new THREE.SphereGeometry(0.15, 20, 14).scale(1, 0.5, 1)), getMaterial("#f5a20f", { roughness: 0.15 }));
-    yolk.position.set(0.04, 0.01, -0.03);
-    egg.add(yolk);
-    return { object: egg, height: 0.01 };
-  } },
+  // Ovo: fried egg (see pizza-3d-egg.js).
+  egg: { count: 1, make: createEggPiece },
 };

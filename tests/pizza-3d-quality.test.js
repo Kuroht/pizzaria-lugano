@@ -62,15 +62,29 @@ test("missing values (like Safari) are ignored and still give full", () => {
   assert.strictEqual(chooseTier(unknownFacts), "full");
 });
 
-test("settings: light keeps the old phone numbers, full the old computer numbers", () => {
+test("settings: light keeps the old phone numbers and no extras, full the old computer numbers plus extras", () => {
   const context = loadBrowserScript("pizza-3d-quality.js", {});
   const settings = toPlainData(evaluate(context, "PIZZA_QUALITY_SETTINGS"));
   assert.deepStrictEqual(settings.light, {
     cheeseTextureSize: 1024, crustTextureWidth: 1024, crustTextureHeight: 256, shadowMapSize: 1024, maxPixelRatio: 1.5,
+    surfaceTextureSize: 0, useRoomReflections: false, cheeseRadialSegments: 0, crustSegments: 96, crustBubbles: false,
   });
   assert.deepStrictEqual(settings.full, {
     cheeseTextureSize: 2048, crustTextureWidth: 2048, crustTextureHeight: 512, shadowMapSize: 2048, maxPixelRatio: 2,
+    surfaceTextureSize: 1024, useRoomReflections: true, cheeseRadialSegments: 40, crustSegments: 192, crustBubbles: true,
   });
+});
+
+test("settings: a strong phone keeps the light textures but gets small surface maps and reflections", () => {
+  const context = loadBrowserScript("pizza-3d-quality.js", {});
+  const settings = toPlainData(evaluate(context, "PIZZA_QUALITY_SETTINGS"));
+  const { surfaceTextureSize, useRoomReflections, cheeseRadialSegments, ...sameAsLight } = settings.fullSmallScreen;
+  assert.strictEqual(surfaceTextureSize, 512);
+  assert.strictEqual(useRoomReflections, true);
+  assert.ok(cheeseRadialSegments > 0);
+  assert.strictEqual(sameAsLight.cheeseTextureSize, settings.light.cheeseTextureSize);
+  assert.strictEqual(sameAsLight.shadowMapSize, settings.light.shadowMapSize);
+  assert.strictEqual(sameAsLight.maxPixelRatio, settings.light.maxPixelRatio);
 });
 
 // ---- getPizzaQuality: uses a fake browser ----
@@ -113,17 +127,19 @@ test("getPizzaQuality: big strong screen gets the full tier and full settings", 
   assert.strictEqual(quality.maxPixelRatio, 2);
 });
 
-test("getPizzaQuality: small screen keeps the full tier but uses light settings", () => {
+test("getPizzaQuality: small screen keeps the full tier but uses the small-screen settings", () => {
   const quality = getQuality({ smallScreen: true });
   assert.strictEqual(quality.tier, "full");
   assert.strictEqual(quality.cheeseTextureSize, 1024);
   assert.strictEqual(quality.maxPixelRatio, 1.5);
+  assert.strictEqual(quality.surfaceTextureSize, 512);
 });
 
 test("getPizzaQuality: no WebGL gives tier none with light settings", () => {
   const quality = getQuality({ webgl: "none" });
   assert.strictEqual(quality.tier, "none");
   assert.strictEqual(quality.shadowMapSize, 1024);
+  assert.strictEqual(quality.surfaceTextureSize, 0);
 });
 
 test("getPizzaQuality: slow software WebGL gives light", () => {
@@ -146,7 +162,7 @@ test("getPizzaQuality: ?quality=full forces full tier even without WebGL", () =>
   assert.strictEqual(getQuality({ search: "?quality=full", webgl: "none" }).tier, "full");
 });
 
-test("getPizzaQuality: ?quality=full on a small screen still uses light settings", () => {
+test("getPizzaQuality: ?quality=full on a small screen still uses the light textures", () => {
   const quality = getQuality({ search: "?quality=full", smallScreen: true });
   assert.strictEqual(quality.tier, "full");
   assert.strictEqual(quality.cheeseTextureSize, 1024);

@@ -8,7 +8,8 @@ const vegMakers = {
   // Pimentos: shiny curved strips, mostly red with some green.
   pepper: { count: 12, make: (random) => {
     const color = random() < 0.7 ? "#d42a1a" : "#3e8a2e";
-    return { object: makeMesh(sharedShape("pepper", () => makeArc(0.16, 0.03, Math.PI * 0.6).scale(1, 0.5, 1)), getMaterial(color, { roughness: 0.25 })), height: 0.02 };
+    const material = texturedMaterial("pepper" + color, createPepperTexture, { color, roughness: 0.25 }); // charred specks
+    return { object: makeMesh(sharedShape("pepper", () => makeArc(0.16, 0.03, Math.PI * 0.6).scale(1, 0.5, 1)), material), height: 0.02 };
   } },
 
   // Tomate fresco: round slices showing the seeds.
@@ -27,12 +28,12 @@ const vegMakers = {
 
   // Cogumelos: slices showing the cap and stem.
   mushroom: { count: 10, make: () => {
-    const materials = [getMaterial("#e2d2b8", { roughness: 0.7 }), getMaterial("#8a6a4a", { roughness: 0.7 })]; // cut side, edge
+    const materials = [texturedMaterial("mushroomCut", createMushroomTexture, { roughness: 0.7 }), getMaterial("#8a6a4a", { roughness: 0.7 })]; // cut side, edge
     return { object: makeMesh(sharedShape("mushroom", makeMushroomSlice), materials), height: 0.005 };
   } },
 
   // Azeitonas: shiny black rings.
-  olive: { count: 12, make: () => ({ object: makeMesh(sharedShape("olive", () => makeArc(0.065, 0.028, Math.PI * 2)), getMaterial("#1c1a17", { roughness: 0.2 })), height: 0.03 }) },
+  olive: { count: 12, make: () => ({ object: makeMesh(sharedShape("olive", () => makeArc(0.065, 0.028, Math.PI * 2)), getMaterial("#1c1a17", { roughness: 0.1, envMapIntensity: 1.8 })), height: 0.03 }) },
 
   // Milho: lots of small yellow kernels.
   corn: { count: 30, make: () => ({ object: makeMesh(sharedShape("corn", () => new THREE.SphereGeometry(0.04, 8, 6).scale(1, 0.8, 0.85)), getMaterial("#f4c430", { roughness: 0.35 }), false), height: 0.03 }) },
@@ -64,5 +65,5 @@ const vegMakers = {
   leaf: { count: 14, make: () => ({ object: makeMesh(sharedShape("leaf", () => makeWobblyDisc(0.09, 0.5, "leaf").scale(2, 1, 0.8)), getMaterial("#3f7a2a", { side: THREE.DoubleSide })), height: 0.025 }) },
 
   // Orégãos (and anything not listed): many tiny dark green flakes.
-  herb: { count: 70, make: () => ({ object: makeMesh(sharedShape("herb", () => new THREE.PlaneGeometry(0.035, 0.025).rotateX(-Math.PI / 2)), getMaterial("#3e5a22", { side: THREE.DoubleSide }), false), height: 0.012 }) },
+  herb: { count: 70, make: () => ({ object: makeMesh(sharedShape("herb", () => new THREE.PlaneGeometry(0.03, 0.02).rotateX(-Math.PI / 2)), getMaterial("#2c4519", { side: THREE.DoubleSide }), false), height: 0.012 }) },
 };
