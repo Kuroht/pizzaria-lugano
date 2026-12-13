@@ -1089,3 +1089,9 @@ a.info-item:hover {
     animation: none;
   }
 }
+
+/* A pizza that cannot have a double crust (the calzone): that choice is greyed out */
+.option:has(input:disabled) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

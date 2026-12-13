@@ -10,8 +10,7 @@ function createRenderer(quality) {
   }
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; // film-like colours, like a photo
-  // A touch darker, so the cheese looks golden, not white (a bit more with reflections, which add light).
-  renderer.toneMappingExposure = quality.useRoomReflections ? 0.7 : 0.85;
+  renderer.toneMappingExposure = 0.85; // a touch darker, so the cheese looks golden, not white
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   // The pixel ratio cap comes from the quality tier: lower on weak devices so they stay smooth.
@@ -19,10 +18,19 @@ function createRenderer(quality) {
   return renderer;
 }
 
-// The scene, with room reflections on the "full" tier.
+// The scene. On the "full" tier it gets room reflections, but those need a half-float render
+// target, which weak or old GPUs can refuse. So a failure is not fatal: the pizza just has no
+// reflections, and the exposure (and the fill light, see pizza-3d-lights.js) follow what worked.
 function createScene(renderer, quality) {
   const scene = new THREE.Scene();
-  if (quality.useRoomReflections) addRoomReflections(renderer, scene);
+  if (!quality.useRoomReflections) return scene;
+  try {
+    addRoomReflections(renderer, scene);
+    renderer.toneMappingExposure = 0.7; // the reflections add light, so a bit darker
+  } catch (error) {
+    console.warn("Room reflections not available, continuing without:", error);
+    scene.environment = null;
+  }
   return scene;
 }
 

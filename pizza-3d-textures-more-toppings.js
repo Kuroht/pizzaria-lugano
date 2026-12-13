@@ -88,3 +88,24 @@ function createHamTexture() {
   }
   return canvasToTexture(canvas);
 }
+
+// Bread crumb for the cut face of the crust: warm cream with tiny air pockets and floury flecks.
+// The face's UVs are its size in world units, so the texture repeats every 1/6 unit.
+function createCrumbTexture() {
+  const size = 128;
+  const random = createRandom("crumb");
+  const { canvas, context } = createCanvas(size, size);
+  context.fillStyle = "#f0d5a0";
+  context.fillRect(0, 0, size, size);
+  for (let index = 0; index < 40; index++) {
+    paintSpot(context, random() * size, random() * size, 2 + random() * 5, [196, 150, 92], 0.55); // air pockets
+  }
+  for (let index = 0; index < 40; index++) {
+    paintSpot(context, random() * size, random() * size, 1 + random() * 3, [255, 245, 225], 0.6); // flecks
+  }
+  const texture = canvasToTexture(canvas);
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  texture.repeat.set(6, 6);
+  return texture;
+}

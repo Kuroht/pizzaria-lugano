@@ -43,9 +43,6 @@ const toppingKinds = [
 // Orégãos and anything not listed: small green flakes.
 const defaultKind = { kind: "herb" };
 
-// Top of the cheese: toppings rest just above this height.
-const CHEESE_TOP = 0.086; // a hair under the cheese relief, so pieces look pressed into it
-
 function findKind(name) {
   return toppingKinds.find((item) => item.keywords.some((keyword) => name.includes(keyword))) || defaultKind;
 }
@@ -72,7 +69,7 @@ function createTopping3d(name, key, startTime) {
     const sink = addMeltedCheese(object, look.kind, random); // see pizza-3d-melt.js
 
     object.scale.multiplyScalar(0.85 + random() * 0.3); // pieces aren't all the same size
-    object.position.set(Math.cos(angle) * distance, CHEESE_TOP + height - sink, Math.sin(angle) * distance);
+    object.position.set(Math.cos(angle) * distance, LAYER_HEIGHTS.toppings + height - sink, Math.sin(angle) * distance);
     object.rotation.set((random() - 0.5) * 0.2, random() * Math.PI * 2, (random() - 0.5) * 0.2); // slightly tilted
     object.visible = false; // shown when its drop starts
 

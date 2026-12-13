@@ -5,6 +5,7 @@ function setupSpin(canvas, allowDrag, reduceMotion) {
   const autoSpeed = reduceMotion ? 0 : 0.25; // radians per second
   let dragStep = 0;
   let momentum = 0;
+  let isAutoSpinning = true; // turned off while the slice is lifted
   let isDragging = false;
   let lastPointerX = 0;
 
@@ -34,8 +35,12 @@ function setupSpin(canvas, allowDrag, reduceMotion) {
       return step;
     }
     momentum *= 0.94; // slowly lose the speed from the last drag
-    return autoSpeed * deltaSeconds + momentum;
+    return (isAutoSpinning ? autoSpeed * deltaSeconds : 0) + momentum;
   }
 
-  return { getRotationStep };
+  function setAutoSpin(isOn) {
+    isAutoSpinning = isOn;
+  }
+
+  return { getRotationStep, setAutoSpin };
 }

@@ -53,5 +53,5 @@ function createEggPiece() {
   const yolk = makeMesh(sharedShape("yolk", () => new THREE.SphereGeometry(0.15, 20, 14).scale(1, 0.55, 1)), getMaterial("#f5a20f", { roughness: 0.08, envMapIntensity: 1.5 }));
   yolk.position.set(0.04, 0.035, -0.03); // sits on top of the thicker middle of the white
   egg.add(yolk);
-  return { object: egg, height: 0.01 };
+  return { object: egg, height: -0.01 }; // the white is 0.012 thick at its rim, so lower it: the rim then touches the cheese
 }

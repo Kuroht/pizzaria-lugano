@@ -372,6 +372,11 @@ Object.assign(textTranslations, {
   // Used by builder.js in the order summary: "Nº 7 Lugano, sem ovo, com bacon: 13,50 €"
   without: { pt: "sem", en: "without", es: "sin", it: "senza", fr: "sans" },
   with: { pt: "com", en: "with", es: "con", it: "con", fr: "avec" },
+  // The crust choice and the "see inside" button on the builder page (D and E)
+  crustLegend: { pt: "Massa", en: "Crust", es: "Masa", it: "Impasto", fr: "Pâte" },
+  crustNormal: { pt: "Normal", en: "Regular", es: "Normal", it: "Normale", fr: "Normale" },
+  seeInside: { pt: "Ver por dentro", en: "See inside", es: "Ver por dentro", it: "Guarda dentro", fr: "Voir l'intérieur" },
+  putSliceBack: { pt: "Fechar a fatia", en: "Put the slice back", es: "Cerrar la porción", it: "Richiudi la fetta", fr: "Remettre la part" },
   shareMessageStart: {
     pt: "A minha pizza na Pizzaria Lugano:",
     en: "My pizza at Pizzaria Lugano:",

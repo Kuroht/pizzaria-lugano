@@ -49,8 +49,9 @@ function readDeviceInfo() {
   };
 }
 
-// Note: weak desktops (few cores, low memory, saveData, software WebGL) now get light textures too.
 // Pure: device facts in, "none" | "light" | "full" out. Missing values are ignored.
+// Intended change: weak desktops (few cores, low memory, saveData, software WebGL) now get light
+// textures too (before, any screen 900px or wider got the big ones).
 function chooseQualityTier(device) {
   if (!device.hasWebgl) return "none"; // no WebGL: keep the 2D drawing
   if (device.saveData) return "light"; // the visitor asked to save data

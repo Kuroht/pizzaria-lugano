@@ -135,13 +135,15 @@
 }
 
 /* Extras that were added: black tag */
-#extra-options .option:has(input:checked) {
+#extra-options .option:has(input:checked),
+#crust-options .option:has(input:checked) {
   background: var(--ink);
   border-color: var(--ink);
   color: #fff;
 }
 
-#extra-options .option:has(input:checked) .option-price {
+#extra-options .option:has(input:checked) .option-price,
+#crust-options .option:has(input:checked) .option-price {
   color: #ccc;
 }
 
@@ -278,4 +280,40 @@
   #builder-art .pizza-canvas {
     animation: none;
   }
+}
+
+/* ---------- Crust choice and the "see inside" button ---------- */
+.crust-options .option:has(input:disabled),
+#extra-options .option:has(input:disabled) {
+  opacity: 0.45; /* a pizza that cannot have a double crust (the calzone) */
+  cursor: not-allowed;
+}
+
+/* Sits over the dark pizza area, under the pizza (builder-slice-button.js shows it with 3D) */
+.slice-toggle {
+  display: block;
+  margin: 10px auto 0;
+  padding: 8px 18px;
+  background: transparent;
+  border: 1px solid #fff;
+  border-radius: 0; /* square corners, like the rest of this design */
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.slice-toggle[hidden] {
+  display: none;
+}
+
+.slice-toggle:hover,
+.slice-toggle[aria-pressed="true"] {
+  background: #fff;
+  color: var(--ink);
+}
+
+.slice-toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }

@@ -35,7 +35,7 @@ function readChoices() {
   const removedList = currentPizza.ingredients.filter((name) => !keptList.includes(name));
   const chosenExtras = [...extraOptions.querySelectorAll("input:checked")]
     .map((input) => extraList.find((extra) => extra.name === input.value));
-  return { keptList, removedList, chosenExtras };
+  return { keptList, removedList, chosenExtras: withChosenCrust(chosenExtras) };
 }
 
 // The 2D drawing always shows first. builder-3d.js sets pizza3d once the 3D pizza is ready.
@@ -83,6 +83,7 @@ function showPizza(pizza) {
   document.getElementById("builder-name").textContent = pizzaTitle(pizza, " · ");
   ingredientOptions.innerHTML = pizza.ingredients.map((name) => createCheckbox(name, ingredientLabel(name), true)).join("");
   extraOptions.querySelectorAll("input").forEach((input) => { input.checked = false; });
+  applyCrustRules(pizza); // the crust choice is kept, except where a pizza cannot have a double crust
   // Start the new pizza empty, so all its toppings drop in again.
   if (pizza3d) {
     pizza3d.clear();
@@ -97,6 +98,7 @@ pizzaSelect.innerHTML = pizzaList
   .map((pizza) => `<option value="${pizza.number}">${pizza.number} · ${pizzaName(pizza)}</option>`)
   .join("");
 extraOptions.innerHTML = createExtrasHtml();
+setupCrustOptions(updateBuilder);
 showPizza(currentPizza);
 
 pizzaSelect.addEventListener("change", () => {

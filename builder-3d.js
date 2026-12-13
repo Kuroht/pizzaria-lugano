@@ -14,6 +14,7 @@ function finishUpgrade(pizza) {
   pizza3d = pizza;
   artElement.parentElement.classList.add("is-3d"); // shows the "drag to rotate" hint
   drawPizza(keptList, chosenExtras); // a fresh 3D pizza has no toppings, so they all drop in
+  setupSliceButton(pizza); // shows the "see inside" button (builder-slice-button.js)
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const removeSvg = () => artElement.querySelector(".pizza-art")?.remove();
@@ -28,7 +29,7 @@ function finishUpgrade(pizza) {
 function showPizza3d() {
   let pizza = null;
   try {
-    pizza = createPizza3d(artElement, { allowDrag: true, float: false });
+    pizza = createPizza3d(artElement, { allowDrag: true, float: false, slice: "button" });
   } catch (error) {
     console.warn("3D pizza failed, keeping the 2D drawing:", error);
   }

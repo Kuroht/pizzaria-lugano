@@ -38,6 +38,7 @@
       <div id="builder-art"></div>
       <span id="builder-price" class="builder-price" data-value="0" aria-live="polite"></span>
       <p class="drag-hint" data-i18n="dragToRotatePizza">Arraste para rodar a pizza</p>
+      <button type="button" id="slice-toggle" class="slice-toggle" aria-pressed="false" data-i18n="seeInside" hidden>Ver por dentro</button>
     </div>
 
     <div class="builder-panel">
@@ -47,6 +48,8 @@
       <label for="pizza-select" class="select-label" data-i18n="choosePizza">Escolha a pizza</label>
       <select id="pizza-select" class="pizza-select"></select>
       <h1 id="builder-name" class="builder-name"></h1>
+
+      <fieldset id="crust-options" class="crust-options"></fieldset>
 
       <fieldset class="remove-options">
         <legend data-i18n="removeFree">Retirar (sem custo)</legend>
@@ -104,9 +107,11 @@
   <script src="../pizza-art.js"></script>
   <script src="../menu-shared.js"></script>
   <script src="../builder-helpers.js"></script>
+  <script src="../builder-crust.js"></script>
   <script src="../pizza-3d-quality.js"></script>
   <script src="../pizza-3d-loader.js"></script>
   <script src="../builder-3d.js"></script>
+  <script src="../builder-slice-button.js"></script>
   <script src="../builder.js"></script>
   <script src="../comum/site.js"></script>
   <!-- Floating "Versão D · E" pill for comparing the two designs (remove at launch) -->
