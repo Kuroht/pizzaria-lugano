@@ -15,44 +15,66 @@ function crustPuff(worldAngle) {
   return 1 + 0.06 * Math.sin(3 * worldAngle + 0.7) + 0.05 * Math.sin(5 * worldAngle + 2.1) + 0.04 * Math.sin(9 * worldAngle + 4.0);
 }
 
-// The profile with the puff applied, as [distance, height] pairs (the cut face uses it too).
-function crustProfileAt(worldAngle) {
-  const puff = crustPuff(worldAngle);
-  return CRUST_PROFILE.map(([distance, height]) => {
-    if (height <= CRUST_BASE_HEIGHT) return [distance, height];
-    return [distance, CRUST_BASE_HEIGHT + (height - CRUST_BASE_HEIGHT) * puff];
-  });
-}
-
 // A few air bubbles in the crust: [angle, which profile point, size]. Always the same ones.
 function planCrustBubbles() {
   const random = createRandom("crust-bubbles");
   return Array.from({ length: 12 }, () => ({ angle: random() * Math.PI * 2, point: 3 + random() * 6, size: 0.12 + random() * 0.15 }));
 }
+let cachedCrustBubbles = null; // planned once, so every call sees the same bubbles
 
-// How much higher a bubble pushes the crust at this angle and profile point.
-function bubbleLift(bubbles, angle, point) {
+// How much higher the bubbles push the crust at this angle and profile point.
+function bubbleLift(angle, pointIndex) {
+  if (!getPizzaQuality().crustBubbles) return 0; // light tier: no bubbles
+  if (!cachedCrustBubbles) cachedCrustBubbles = planCrustBubbles();
   let lift = 0;
-  bubbles.forEach((bubble) => {
+  cachedCrustBubbles.forEach((bubble) => {
     const angleGap = Math.atan2(Math.sin(angle - bubble.angle), Math.cos(angle - bubble.angle)); // wraps round the circle
-    const distance = Math.hypot(angleGap * 2.1, (point - bubble.point) * 0.06);
-    lift += 0.04 * Math.exp(-(distance * distance) / (bubble.size * bubble.size));
+    // Distance to the bubble's centre in world units: 2.1 is about the crust's radius (angle -> length),
+    // 0.06 is about the gap between two profile points (point number -> length).
+    const distance = Math.hypot(angleGap * 2.1, (pointIndex - bubble.point) * 0.06);
+    lift += 0.04 * Math.exp(-(distance * distance) / (bubble.size * bubble.size)); // 0.04 = tallest bubble
   });
   return lift;
 }
 
-// Moves the top vertices of the lathe up by the puff (and the bubbles). Vertices come
-// one profile point after another, round and round, so the point number is index % count.
-function shapeCrustVertices(geometry, useBubbles) {
+// The crust height at one profile point and angle. The lathe and the cut face both use this,
+// so the bread at a cut is exactly as tall as the crust next to it.
+function crustHeightAt(angle, pointIndex) {
+  const height = CRUST_PROFILE[pointIndex][1];
+  if (height <= CRUST_BASE_HEIGHT) return height;
+  return CRUST_BASE_HEIGHT + (height - CRUST_BASE_HEIGHT) * crustPuff(angle) + bubbleLift(angle, pointIndex);
+}
+
+// The profile with the puff and bubbles applied, as [distance, height] pairs (the cut face uses it).
+// "crustAngle" is the lathe's angle: atan2(-z, x), the opposite way round from the cut face's angle.
+function crustProfileAt(crustAngle) {
+  return CRUST_PROFILE.map(([distance], index) => [distance, crustHeightAt(crustAngle, index)]);
+}
+
+// Moves the top vertices of the lathe to their puffed height. Vertices come one profile point
+// after another, round and round, so the point number is index % count.
+function shapeCrustVertices(geometry) {
   const position = geometry.attributes.position;
-  const pointCount = CRUST_PROFILE.length;
-  const bubbles = useBubbles ? planCrustBubbles() : [];
   for (let index = 0; index < position.count; index++) {
-    const height = position.getY(index);
-    if (height <= CRUST_BASE_HEIGHT) continue;
     const angle = Math.atan2(-position.getZ(index), position.getX(index)); // the lathe turns z the opposite way
-    const lifted = CRUST_BASE_HEIGHT + (height - CRUST_BASE_HEIGHT) * crustPuff(angle);
-    position.setY(index, lifted + bubbleLift(bubbles, angle, index % pointCount));
+    position.setY(index, crustHeightAt(angle, index % CRUST_PROFILE.length));
+  }
+}
+
+// computeVertexNormals() treats the first and last column of a closed lathe as different
+// vertices, which leaves a hairline seam. Giving both columns the same (averaged) normal hides it.
+function joinSeamNormals(geometry, segments) {
+  const normal = geometry.attributes.normal;
+  const pointCount = CRUST_PROFILE.length;
+  for (let point = 0; point < pointCount; point++) {
+    const first = point;
+    const last = segments * pointCount + point;
+    const sumX = normal.getX(first) + normal.getX(last);
+    const sumY = normal.getY(first) + normal.getY(last);
+    const sumZ = normal.getZ(first) + normal.getZ(last);
+    const length = Math.hypot(sumX, sumY, sumZ) || 1;
+    normal.setXYZ(first, sumX / length, sumY / length, sumZ / length);
+    normal.setXYZ(last, sumX / length, sumY / length, sumZ / length);
   }
 }
 
@@ -61,7 +83,8 @@ function createCrustGeometry(thetaStart, thetaLength, segments) {
   const points = CRUST_PROFILE.map(([distance, height]) => new THREE.Vector2(distance, height));
   // A lathe measures its angle differently from a circle, hence the + PI/2.
   const geometry = new THREE.LatheGeometry(points, segments, Math.PI / 2 + thetaStart, thetaLength);
-  shapeCrustVertices(geometry, getPizzaQuality().crustBubbles);
+  shapeCrustVertices(geometry);
   geometry.computeVertexNormals();
+  if (Math.abs(thetaLength - Math.PI * 2) < 1e-6) joinSeamNormals(geometry, segments);
   return geometry;
 }

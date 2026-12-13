@@ -288,3 +288,39 @@
     animation: none;
   }
 }
+
+/* ---------- Crust choice and the "see inside" button ---------- */
+.crust-options .option:has(input:disabled),
+#extra-options .option:has(input:disabled) {
+  opacity: 0.45; /* a pizza that cannot have a double crust (the calzone) */
+  cursor: not-allowed;
+}
+
+/* Sits over the dark pizza area, under the pizza (builder-slice-button.js shows it with 3D) */
+.slice-toggle {
+  display: block;
+  margin: 10px auto 0;
+  padding: 8px 18px;
+  background: transparent;
+  border: 1px solid #f1e8da;
+  border-radius: 999px;
+  color: #f1e8da;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.slice-toggle[hidden] {
+  display: none;
+}
+
+.slice-toggle:hover,
+.slice-toggle[aria-pressed="true"] {
+  background: #f1e8da;
+  color: #1f1612;
+}
+
+.slice-toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}

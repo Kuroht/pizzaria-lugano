@@ -1,6 +1,6 @@
 // The shape of the cheese layer. Light tier: a flat disc, as always. Full tier: a disc with many
 // inner rings whose height rises on blisters and on a few low mounds (under 0.006 in total,
-// so toppings resting at CHEESE_TOP never float above it).
+// so toppings resting at LAYER_HEIGHTS.toppings never float above it).
 
 // How much the cheese rises at a point of the disc (x, y in the disc's own units, before it is laid flat).
 function cheeseHeightAt(x, y, radius, blisterSpots) {
@@ -34,7 +34,7 @@ function raiseCheeseVertices(geometry, radius, blisterSpots) {
 
 // spots: the planned cheese spots (only the bigger blisters shape the mesh; tiny ones are just bump-map detail). thetaStart/thetaLength: the part of the disc.
 function createCheeseGeometry(radius, thetaStart, thetaLength, quality, spots) {
-  const angleSegments = Math.max(8, Math.ceil(64 * thetaLength / (Math.PI * 2)));
+  const angleSegments = angleSegmentsFor(thetaLength);
   if (quality.cheeseRadialSegments === 0) return new THREE.CircleGeometry(radius, angleSegments, thetaStart, thetaLength);
   // A ring from 0 to the radius has the same texture layout as a circle, but with inner vertices to lift.
   const geometry = new THREE.RingGeometry(0, radius, angleSegments, quality.cheeseRadialSegments, thetaStart, thetaLength);

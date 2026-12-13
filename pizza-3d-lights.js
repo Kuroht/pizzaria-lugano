@@ -1,7 +1,7 @@
 // The lights of the 3D pizza (used by pizza-3d.js): a soft fill from above, a main light that
 // casts shadows, an orange light from behind, and a flickering "oven" glow.
 
-// With room reflections the room already lights the pizza a little, so the fill light is lower.
+// With room reflections (scene.environment) the room already lights the pizza a little, so the fill light is lower.
 const FILL_LIGHT_WITH_REFLECTIONS = 0.25;
 const FILL_LIGHT_WITHOUT_REFLECTIONS = 0.55;
 
@@ -22,9 +22,10 @@ function createMainLight(quality) {
 }
 
 // Adds all the lights. Returns { updateOvenGlow(seconds, amount) }: call it every frame.
-// amount: 1 = normal glow, 0 = off, more = stronger (for a hotter oven).
+// amount: 1 = normal glow, 0 = off, more = stronger (for a hotter oven). Not used yet: a later
+// phase will turn the glow up and down with it.
 function addLights(scene, quality) {
-  const fillLight = quality.useRoomReflections ? FILL_LIGHT_WITH_REFLECTIONS : FILL_LIGHT_WITHOUT_REFLECTIONS;
+  const fillLight = scene.environment ? FILL_LIGHT_WITH_REFLECTIONS : FILL_LIGHT_WITHOUT_REFLECTIONS;
   scene.add(new THREE.HemisphereLight(0xfff1dc, 0x3a2416, fillLight));
   scene.add(createMainLight(quality));
 

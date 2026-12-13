@@ -1,64 +1,7 @@
 // Paints the melted cheese seen from above. Spots are planned ONCE (planCheeseSpots), then
 // painted into a colour map and a surface map, so both line up. Also used for the bumpy cheese mesh.
-// Uses createCanvas, paintSpot, canvasToTexture from pizza-3d-textures.js and createRandom from pizza-art.js.
-
-// Where everything on the cheese goes. x, y and radius are fractions of the canvas
-// (0 to 1), so any texture size can use them. kind: "blister", "pool", "oil", "toast" (a big
-// browned patch) or "hole".
-function planCheeseSpots(random) {
-  const spots = [];
-  const hotZones = planHotZones(random);
-
-  // Adds one spot. Blisters and toast also get 1-2 jittered, overlapping dabs, so they are not perfect circles.
-  function addSpot(kind, x, y, radius) {
-    spots.push({ x, y, radius, kind });
-    if (kind !== "blister" && kind !== "toast") return;
-    const dabCount = Math.floor(random() * 3);
-    for (let dab = 0; dab < dabCount; dab++) {
-      spots.push({ x: x + (random() - 0.5) * radius * 1.4, y: y + (random() - 0.5) * radius * 1.4, radius: radius * (0.4 + random() * 0.4), kind });
-    }
-  }
-
-  // Browning clusters in the hot zones (mostly), with a few strays: many tiny specks, some medium, few large.
-  function addBrowning(kind, count, smallest, biggest) {
-    for (let index = 0; index < count; index++) {
-      const [x, y] = random() < 0.75 ? pointInHotZone(hotZones, random) : pointAnywhere(random, 0.42);
-      addSpot(kind, x, y, smallest + random() ** 3 * (biggest - smallest));
-    }
-  }
-  addBrowning("toast", 9, 0.04, 0.13);
-  addBrowning("blister", 110, 0.006, 0.05);
-  // Pools and oil are spread evenly; holes are few.
-  [["pool", 24, 0.03, 0.08, 0.42], ["oil", 16, 0.025, 0.07, 0.42], ["hole", 7, 0.012, 0.028, 0.36]].forEach(([kind, count, smallest, biggest, reach]) => {
-    for (let index = 0; index < count; index++) {
-      const [x, y] = pointAnywhere(random, reach);
-      addSpot(kind, x, y, smallest + random() ** 2 * (biggest - smallest));
-    }
-  });
-  return spots;
-}
-
-// 3 "hot zones" where the oven browned the cheese most: nearer the crust, not in the middle.
-function planHotZones(random) {
-  return Array.from({ length: 3 }, () => {
-    const angle = random() * Math.PI * 2;
-    const distance = 0.2 + random() * 0.17;
-    return { x: 0.5 + Math.cos(angle) * distance, y: 0.5 + Math.sin(angle) * distance, spread: 0.07 + random() * 0.07 };
-  });
-}
-
-// A point near the middle of a random hot zone (two random numbers added make a soft bell shape).
-function pointInHotZone(zones, random) {
-  const zone = zones[Math.floor(random() * zones.length)];
-  return [zone.x + (random() + random() - 1) * zone.spread * 2, zone.y + (random() + random() - 1) * zone.spread * 2];
-}
-
-// A random point on the cheese disc (reach: how far from the middle at most, 0.5 = canvas edge).
-function pointAnywhere(random, reach) {
-  const angle = random() * Math.PI * 2;
-  const distance = Math.sqrt(random()) * reach;
-  return [0.5 + Math.cos(angle) * distance, 0.5 + Math.sin(angle) * distance];
-}
+// Uses createCanvas, paintSpot, canvasToTexture from pizza-3d-textures.js, createRandom from
+// pizza-art.js and planCheeseSpots from pizza-3d-cheese-spots.js.
 
 // A round gradient with several colour stops: [[position 0-1, "css colour"], ...].
 function paintGradientSpot(context, x, y, radius, stops) {
@@ -76,8 +19,10 @@ function paintCheeseShape(context, size) {
   const random = createRandom("cheese-edge");
   context.fillStyle = "#d6862a";
   context.beginPath();
-  context.arc(size / 2, size / 2, size * 0.435, 0, Math.PI * 2);
+  context.arc(size / 2, size / 2, size * 0.435, 0, Math.PI * 2); // 0.435: the solid disc, as a fraction of the canvas
   context.fill();
+  // 220 soft dabs, from 0.41 to 0.46 of the canvas away from the middle (so across the disc's edge),
+  // each 0.015 to 0.035 wide, blur the edge.
   for (let index = 0; index < 220; index++) {
     const angle = random() * Math.PI * 2;
     const distance = size * (0.41 + random() * 0.05);
@@ -111,13 +56,15 @@ function paintCheeseColor(spots, size) {
 
 // Surface map: RED = height (bumpMap), GREEN = roughness (roughnessMap). Blisters are high and
 // fairly rough (about 0.7), toast is matte, oil is very shiny (about 0.1), pools are glossy (0.3).
+// Surface colour of each kind of spot: [height, roughness, 0] (red, green, blue).
+const SURFACE_VALUES = { blister: [255, 185, 0], toast: [150, 175, 0], pool: [100, 55, 0], oil: [40, 18, 0], hole: [0, 128, 0] };
+
 function paintCheeseSurface(spots, size) {
   const { canvas, context } = createCanvas(size, size);
   context.fillStyle = "rgb(80, 85, 0)";
   context.fillRect(0, 0, size, size);
   spots.forEach((spot) => {
-    const rgb = { blister: [255, 185, 0], toast: [150, 175, 0], pool: [100, 55, 0], oil: [40, 18, 0], hole: [0, 128, 0] }[spot.kind];
-    paintSpot(context, spot.x * size, spot.y * size, spot.radius * size, rgb, spot.kind === "oil" ? 0.9 : 1);
+    paintSpot(context, spot.x * size, spot.y * size, spot.radius * size, SURFACE_VALUES[spot.kind], spot.kind === "oil" ? 0.9 : 1);
   });
   return canvas;
 }

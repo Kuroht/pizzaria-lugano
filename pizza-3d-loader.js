@@ -6,14 +6,18 @@
 const LOADER_SCRIPT = document.currentScript || [...document.scripts].find((script) => script.src.endsWith("pizza-3d-loader.js"));
 const PIZZA_3D_FOLDER = LOADER_SCRIPT.src.replace(/[^/]*$/, "");
 // Version 0.149 is the last with a plain (non-module) build, which also works from file://.
+// three.js 0.149 only: in this version all of a material's maps share material.map's repeat and
+// offset (the crust relies on it), so check that before upgrading three.
 const THREE_URL = "https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js";
 
 // In order: each file needs the ones before it.
 const PIZZA_3D_FILES = [
   THREE_URL,
   PIZZA_3D_FOLDER + "pizza-art.js",
+  PIZZA_3D_FOLDER + "pizza-3d-layout.js",
   PIZZA_3D_FOLDER + "pizza-3d-textures.js",
   PIZZA_3D_FOLDER + "pizza-3d-textures-crust.js",
+  PIZZA_3D_FOLDER + "pizza-3d-cheese-spots.js",
   PIZZA_3D_FOLDER + "pizza-3d-textures-cheese.js",
   PIZZA_3D_FOLDER + "pizza-3d-textures-more-toppings.js",
   PIZZA_3D_FOLDER + "pizza-3d-shapes.js",
@@ -24,9 +28,12 @@ const PIZZA_3D_FILES = [
   PIZZA_3D_FOLDER + "pizza-3d-pieces.js",
   PIZZA_3D_FOLDER + "pizza-3d-crust.js",
   PIZZA_3D_FOLDER + "pizza-3d-cheese.js",
+  PIZZA_3D_FOLDER + "pizza-3d-cutface.js",
+  PIZZA_3D_FOLDER + "pizza-3d-thickness.js",
   PIZZA_3D_FOLDER + "pizza-3d-base.js",
   PIZZA_3D_FOLDER + "pizza-3d-melt.js",
   PIZZA_3D_FOLDER + "pizza-3d-steam.js",
+  PIZZA_3D_FOLDER + "pizza-3d-slice-strings.js",
   PIZZA_3D_FOLDER + "pizza-3d-slice.js",
   PIZZA_3D_FOLDER + "pizza-3d-spin.js",
   PIZZA_3D_FOLDER + "pizza-3d-environment.js",

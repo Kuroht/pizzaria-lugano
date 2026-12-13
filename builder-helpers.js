@@ -19,7 +19,9 @@ function createCheckbox(value, label, isChecked) {
 
 // All the extras, grouped under headings like "Queijos" or "Peixes".
 function createExtrasHtml() {
-  const groupNames = [...new Set(extraList.map((extra) => extra.group))];
+  // With a crust fieldset on the page, the "Massa" group is chosen there instead (builder-crust.js).
+  const hasCrustFieldset = document.getElementById("crust-options") !== null;
+  const groupNames = [...new Set(extraList.map((extra) => extra.group))].filter((name) => !(hasCrustFieldset && name === "Massa"));
   return groupNames.map((groupName) => {
     const checkboxes = extraList
       .filter((extra) => extra.group === groupName)
