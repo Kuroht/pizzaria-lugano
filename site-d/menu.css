@@ -1,0 +1,237 @@
+/* Site version D: the printed-style menu. Used on the menu page and the home page teaser.
+   The pizza rows are built by comum/site.js (createDish):
+   li.dish > .dish-number + .dish-main(.dish-name, .dish-tag, .dish-ingredients, .dish-link) + .dish-price */
+
+.menu-group {
+  margin-bottom: 8px;
+}
+
+.menu-group-title {
+  margin: 48px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.9rem;
+}
+
+/* Two columns, like a paper menu */
+.dish-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  columns: 2;
+  column-gap: 56px;
+}
+
+/* Number | name ........ price, with ingredients underneath */
+.dish {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr auto;
+  align-items: baseline;
+  column-gap: 8px;
+  margin-bottom: 18px;
+  break-inside: avoid;
+}
+
+.dish-number {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.dish-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+}
+
+.dish-name {
+  order: 1;
+  font-weight: 600;
+}
+
+.dish-tag {
+  order: 2;
+  padding: 0 8px;
+  background: #e6f4ea;
+  color: var(--green);
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+/* The dotted line that fills the space between the name and the price */
+.dish-main::after {
+  content: "";
+  order: 3;
+  flex: 1;
+  min-width: 24px;
+  border-bottom: 1px dotted var(--muted);
+  transform: translateY(-4px);
+}
+
+.dish-ingredients {
+  order: 4;
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.dish-link {
+  order: 5;
+  color: var(--red);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.dish-link:hover {
+  text-decoration: underline;
+}
+
+.dish-price {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- Menu page header, search and quick links ---------- */
+.menu-page .wrap {
+  padding-top: 56px;
+}
+
+.menu-intro {
+  text-align: center;
+}
+
+.menu-intro h1 {
+  margin: 4px 0 8px;
+  font-size: clamp(3rem, 8vw, 4.6rem);
+}
+
+.menu-intro .note {
+  max-width: 640px;
+  margin: 0 auto 28px;
+  color: var(--muted);
+}
+
+.search-label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.search-input {
+  width: 100%;
+  max-width: 420px;
+  padding: 12px 16px;
+  font: inherit;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.search-input:focus {
+  outline: 2px solid var(--red);
+  outline-offset: 1px;
+}
+
+.search-box {
+  max-width: 420px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+/* Quick links to each group, stuck just under the fixed header */
+.category-links {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  overflow-x: auto;
+  margin: 32px -24px 0;
+  padding: 12px 24px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.category-links a {
+  flex-shrink: 0;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.category-links a:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.menu-group {
+  scroll-margin-top: calc(var(--header-height) + 70px);
+}
+
+.menu-empty {
+  margin-top: 32px;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .dish-list {
+    columns: 1;
+  }
+
+  /* On phones the quick links scroll sideways instead of wrapping */
+  .category-links {
+    justify-content: flex-start;
+    margin: 24px -20px 0;
+    padding: 10px 20px;
+  }
+}
+
+/* ---------- Printing the menu on paper ---------- */
+@media print {
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .search-box,
+  .category-links,
+  .dish-link,
+  .menu-empty {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 11pt;
+  }
+
+  .page-top {
+    padding-top: 0;
+  }
+
+  .menu-page .wrap {
+    padding: 0;
+  }
+
+  .menu-intro .note,
+  .dish-ingredients,
+  .dish-number {
+    color: #333;
+  }
+
+  .menu-group {
+    break-inside: avoid;
+  }
+
+  .menu-group-title {
+    margin-top: 20px;
+  }
+}

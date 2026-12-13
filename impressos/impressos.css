@@ -1,0 +1,316 @@
+/* Styles for the printable menu and QR cards.
+   On screen each sheet looks like a sheet of A4 paper; when printing, one sheet = one page. */
+
+:root {
+  --ink: #231c17;
+  --paper: #fffdf9;
+  --muted: #7a6e63;
+  --red: #a3291c;
+  --line: #e4dacb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px 12px 48px;
+  background: #d9d4cc;
+  color: var(--ink);
+  font-family: "Inter", Arial, sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+/* Instructions and the print button (only on screen) */
+.toolbar {
+  max-width: 210mm;
+  margin: 0 auto 20px;
+  padding: 14px 18px;
+  background: #fff;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.toolbar button {
+  margin-top: 8px;
+  padding: 10px 22px;
+  background: var(--red);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* One A4 sheet */
+.sheet {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto 24px;
+  padding: 14mm 14mm 12mm;
+  background: var(--paper);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+}
+
+/* ---------- Menu header ---------- */
+.menu-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 6mm;
+  border-bottom: 2px solid var(--ink);
+}
+
+.menu-header img {
+  width: 22mm;
+  height: 22mm;
+}
+
+.menu-header h1 {
+  margin: 0;
+  font-size: 34pt;
+}
+
+.menu-header p {
+  margin: 2px 0 0;
+  color: var(--red);
+  font-size: 9pt;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.menu-header .phone {
+  margin-left: auto;
+  text-align: right;
+  font-size: 9pt;
+  color: var(--muted);
+}
+
+.menu-header .phone strong {
+  display: block;
+  color: var(--ink);
+  font-size: 15pt;
+}
+
+.sheet-title {
+  margin: 6mm 0 3mm;
+  font-size: 22pt;
+  text-align: center;
+}
+
+/* ---------- Pizzas in two columns ---------- */
+.pizza-columns {
+  columns: 2;
+  column-gap: 9mm;
+}
+
+.group {
+  break-inside: avoid-column;
+  margin-bottom: 4mm;
+}
+
+.group h3 {
+  margin: 0 0 1.5mm;
+  padding-bottom: 1mm;
+  color: var(--red);
+  font-size: 14pt;
+  border-bottom: 1px solid var(--line);
+}
+
+.dish {
+  break-inside: avoid;
+  margin-bottom: 1.8mm;
+}
+
+.dish-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 9.5pt;
+  font-weight: 600;
+}
+
+.dish-row .dots {
+  flex: 1;
+  border-bottom: 1px dotted var(--muted);
+  transform: translateY(-3px);
+}
+
+.dish p {
+  margin: 0.3mm 0 0;
+  color: var(--muted);
+  font-size: 7.8pt;
+  line-height: 1.35;
+}
+
+/* Small green "V" for vegetarian pizzas */
+.veg {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border: 1px solid #1e7a3c;
+  border-radius: 50%;
+  color: #1e7a3c;
+  font-size: 7pt;
+  line-height: 11px;
+  text-align: center;
+}
+
+.sheet-note {
+  margin-top: 3mm;
+  color: var(--muted);
+  font-size: 8pt;
+  text-align: center;
+}
+
+/* ---------- Back: supplements + info + QR ---------- */
+.extras-columns {
+  columns: 3;
+  column-gap: 7mm;
+}
+
+.extras-columns .dish-row {
+  font-weight: 400;
+}
+
+.back-bottom {
+  display: grid;
+  grid-template-columns: 1fr 62mm;
+  gap: 8mm;
+  align-items: center;
+  margin-top: 8mm;
+  padding-top: 6mm;
+  border-top: 2px solid var(--ink);
+}
+
+.info h3 {
+  margin: 0 0 2mm;
+  font-size: 15pt;
+}
+
+.info p {
+  margin: 0 0 2.5mm;
+  font-size: 9.5pt;
+  line-height: 1.45;
+}
+
+.qr-box {
+  padding: 5mm;
+  border: 2px solid var(--ink);
+  text-align: center;
+}
+
+.qr-box .qr svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.qr-box strong {
+  display: block;
+  margin-top: 3mm;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 15pt;
+}
+
+.qr-box small,
+.qr-link {
+  display: block;
+  color: var(--muted);
+  font-size: 7.5pt;
+}
+
+/* ---------- QR cards: 4 per sheet (2 × 2), with light cut lines ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  height: 271mm;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8mm;
+  text-align: center;
+  border: 1px dashed #c9bfb2; /* cut here */
+}
+
+.card img {
+  width: 16mm;
+  height: 16mm;
+}
+
+.card h2 {
+  margin: 2mm 0 0;
+  font-size: 26pt;
+}
+
+.card .tagline {
+  margin: 1mm 0 4mm;
+  color: var(--red);
+  font-size: 7.5pt;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.card .qr {
+  width: 46mm;
+}
+
+.card .qr svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.card .call {
+  margin: 4mm 0 1mm;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 15pt;
+  font-weight: 700;
+}
+
+.card .details {
+  margin: 0;
+  font-size: 8pt;
+  color: var(--muted);
+}
+
+/* ---------- Printing ---------- */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  body {
+    padding: 0;
+    background: none;
+  }
+
+  .toolbar {
+    display: none;
+  }
+
+  .sheet {
+    margin: 0;
+    box-shadow: none;
+    break-after: page;
+  }
+
+  /* Keep the colours when printing */
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

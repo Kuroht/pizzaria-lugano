@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exemplo A · Minimal · Pizzaria Lugano</title>
+  <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <!-- EXAMPLE A: full-screen photo, lots of white space, a menu that reads like a printed one.
+       Styles are inside this file because it's only a design example to compare. -->
+  <style>
+    :root {
+      --ink: #1b1714;
+      --paper: #faf7f2;
+      --muted: #7a7068;
+      --accent: #b3261e;
+      --line: #e5ddd2;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Inter", Arial, sans-serif; line-height: 1.7; }
+    h1, h2, h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 700; line-height: 1.05; }
+    a { color: inherit; }
+
+    /* Header floats over the photo */
+    .top {
+      position: absolute; top: 0; left: 0; right: 0; z-index: 2;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 32px; color: #fff;
+    }
+    .top nav a { margin-left: 24px; text-decoration: none; font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .top .brand { font-family: "Cormorant Garamond", serif; font-size: 1.6rem; font-weight: 700; text-decoration: none; }
+
+    /* Full-screen photo with the name over it */
+    .hero {
+      position: relative; min-height: 100vh; display: grid; place-items: center; text-align: center;
+      color: #fff; padding: 120px 20px 80px;
+      background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.55)), url("../images/pizza-quattro-stagione.jpg") center / cover;
+    }
+    .hero h1 { margin: 0; font-size: clamp(4rem, 16vw, 11rem); letter-spacing: 0.02em; }
+    .hero p { margin: 8px 0 32px; font-size: 1.15rem; opacity: 0.9; }
+    .pill { display: inline-block; margin-bottom: 24px; padding: 6px 16px; border: 1px solid rgba(255,255,255,0.7); border-radius: 999px; font-size: 0.85rem; }
+    .button { display: inline-block; padding: 14px 34px; background: #fff; color: var(--ink); text-decoration: none; font-weight: 600; letter-spacing: 0.05em; }
+    .button:hover { background: var(--accent); color: #fff; }
+    .scroll-hint { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); font-size: 0.8rem; letter-spacing: 0.2em; opacity: 0.8; }
+
+    /* Calm text sections */
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 100px 24px; }
+    .intro { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .intro h2 { font-size: clamp(2.4rem, 5vw, 3.6rem); margin: 0; }
+    .intro img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+    .label { font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
+
+    /* Menu like a printed restaurant menu: name ...... price */
+    .menu { background: #fff; }
+    .menu h2 { text-align: center; font-size: 3.4rem; margin: 0 0 8px; }
+    .menu .note { text-align: center; color: var(--muted); margin: 0 0 56px; }
+    .menu-group h3 { font-size: 1.8rem; margin: 48px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .menu-columns { columns: 2; column-gap: 56px; }
+    .dish { break-inside: avoid; margin-bottom: 18px; }
+    .dish-row { display: flex; align-items: baseline; gap: 8px; font-weight: 600; }
+    .dish-row .dots { flex: 1; border-bottom: 1px dotted var(--muted); transform: translateY(-4px); }
+    .dish p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    /* Visit: three simple columns */
+    .visit { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; text-align: center; }
+    .visit h3 { font-size: 1.5rem; margin: 0 0 8px; }
+    footer { padding: 40px 24px; text-align: center; color: var(--muted); border-top: 1px solid var(--line); font-size: 0.85rem; }
+
+    @media (max-width: 760px) {
+      .top nav a:not(.call) { display: none; }
+      .intro, .visit { grid-template-columns: 1fr; }
+      .menu-columns { columns: 1; }
+    }
+    /* Builder invitation */
+    .builder-cta { text-align: center; padding: 100px 24px; background: var(--ink); color: #fff; } .builder-cta h2 { font-size: 3.4rem; margin: 0 0 12px; } .builder-cta p { max-width: 560px; margin: 0 auto 28px; opacity: 0.85; } .cta-label { font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; } .cta-button { display: inline-block; padding: 14px 34px; background: #fff; color: var(--ink); text-decoration: none; font-weight: 600; } .dish p a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a href="#" class="brand">Lugano</a>
+    <nav>
+      <a href="#menu">Menu</a>
+      <a href="#visite">Visite-nos</a>
+      <a href="../personalizar.html">Monte a sua</a>
+      <a href="tel:+351276325294" class="call">Ligar</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <span class="pill">Temporariamente encerrado · voltamos em janeiro</span>
+      <h1>Lugano</h1>
+      <p>Pizzaria · Café · Chaves</p>
+      <a href="tel:+351276325294" class="button">276 325 294</a>
+    </div>
+    <span class="scroll-hint">MENU ↓</span>
+  </section>
+
+  <section class="wrap intro">
+    <div>
+      <p class="label">A nossa casa</p>
+      <h2>Pizzas feitas no momento, como sempre.</h2>
+      <p>A Lugano é uma pizzaria e café de família, em Chaves. Bons ingredientes, o tempo certo de forno
+         e 24 pizzas que pode ter à sua maneira.</p>
+    </div>
+    <img src="../images/pizza-lugano.jpg" alt="Pizza Lugano">
+  </section>
+
+  <!-- The menu is built from the real data in menu-data.js -->
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <p class="label" style="text-align:center">O nosso menu</p>
+      <h2>Pizzas</h2>
+      <p class="note">Retirar ingredientes não tem custo · Só numerário</p>
+      <div id="menu-groups"></div>
+    </div>
+  </section>
+
+
+  <!-- Link to the pizza builder with the 3D animation (personalizar.html) -->
+  <section class="builder-cta">
+    <p class="cta-label">Monte a sua pizza</p>
+    <h2>À sua maneira</h2>
+    <p>Escolha uma pizza, retire o que não quer e junte suplementos. Veja os ingredientes a cair na pizza
+       e o preço a atualizar sozinho. Depois é só ligar.</p>
+    <a href="../personalizar.html" class="cta-button">Experimentar</a>
+  </section>
+
+  <section class="wrap visit" id="visite">
+    <div><h3>Morada</h3><p>Edif. Mestre de Avis<br>Av. Nuno Álvares, Loja 6<br>5400-419 Chaves</p></div>
+    <div><h3>Horário</h3><p>Quarta a domingo<br>11h30 – 22h30<br>Segunda e terça: descanso</p></div>
+    <div><h3>Encomendas</h3><p><a href="tel:+351276325294">276 325 294</a><br><a href="mailto:lugano08@sapo.pt">lugano08@sapo.pt</a></p></div>
+  </section>
+
+  <footer>© 2026 Pizzaria Lugano · Chaves · <a href="https://www.facebook.com/pizzarialugano08">Facebook</a> · <a href="https://www.instagram.com/pizzarialugano08">Instagram</a></footer>
+
+  <script src="../menu-data.js"></script>
+  <script>
+    // Builds the printed-style menu, one group at a time.
+    function formatPrice(value) { return value.toFixed(2).replace(".", ",") + " €"; }
+    document.getElementById("menu-groups").innerHTML = menuCategories.map((group) => {
+      const dishes = group.numbers.map((number) => pizzaList.find((pizza) => pizza.number === number)).map((pizza) => `
+        <div class="dish">
+          <div class="dish-row"><span>${pizza.number} · ${pizza.name}</span><span class="dots"></span><span>${formatPrice(pizza.price)}</span></div>
+          <p>${pizza.ingredients.join(", ")} · <a href="../personalizar.html?pizza=${pizza.number}">personalizar</a></p>
+        </div>`).join("");
+      return `<div class="menu-group"><h3>${group.name}</h3><div class="menu-columns">${dishes}</div></div>`;
+    }).join("");
+  </script>
+</body>
+</html>

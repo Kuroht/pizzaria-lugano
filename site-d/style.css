@@ -1,0 +1,334 @@
+/* Site version D ("Minimal + Família"): styles used by EVERY page.
+   Page-specific styles live in home.css, menu.css and builder.css. */
+
+:root {
+  --ink: #231c17;
+  --paper: #fbf8f3;
+  --warm: #f1e8da;
+  --muted: #6f645a; /* dark enough to read on the light paper */
+  --red: #a3291c;
+  --red-dark: #82200f;
+  --green: #2f6b3a;
+  --line: #e4dacb;
+  --header-height: 72px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 16px); /* so the fixed header doesn't cover titles */
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Inter", Arial, sans-serif;
+  line-height: 1.75;
+}
+
+h1, h2, h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Handwritten labels, like notes on a family photo */
+.hand {
+  margin: 0;
+  font-family: "Caveat", cursive;
+  color: var(--red);
+  font-size: 1.7rem;
+}
+
+.wrap {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 100px 24px;
+}
+
+/* Hidden until a keyboard user presses Tab: jumps over the header */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-block;
+  padding: 14px 32px;
+  background: var(--red);
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  border: 2px solid var(--red);
+  transition: background 0.2s, color 0.2s;
+}
+
+.button:hover {
+  background: var(--red-dark);
+  border-color: var(--red-dark);
+}
+
+.button-light {
+  background: #fff;
+  border-color: #fff;
+  color: var(--ink);
+}
+
+.button-light:hover {
+  background: transparent;
+  color: #fff;
+  border-color: #fff;
+}
+
+.button-outline {
+  background: transparent;
+  color: var(--red);
+}
+
+.button-outline:hover {
+  color: #fff;
+}
+
+/* ---------- Header ---------- */
+/* Fixed at the top. On the home page it starts see-through over the photo (.over-photo);
+   comum/site.js adds .is-scrolled after scrolling, which makes it solid. */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: var(--header-height);
+  padding: 0 32px;
+  background: rgba(251, 248, 243, 0.97);
+  color: var(--ink);
+  box-shadow: 0 1px 0 var(--line);
+  transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+}
+
+.site-header.over-photo:not(.is-scrolled) {
+  background: transparent;
+  color: #fff;
+  box-shadow: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  gap: 26px;
+  margin-left: auto;
+}
+
+.site-nav a {
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-call {
+  padding: 8px 18px;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+/* The "Menu" button only shows on phones */
+.menu-toggle {
+  display: none;
+  padding: 8px 14px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+  cursor: pointer;
+}
+
+/* Pages without the big photo leave room for the fixed header */
+.page-top {
+  padding-top: var(--header-height);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--ink);
+  color: #e9e0d4;
+  font-size: 0.9rem;
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr;
+  gap: 32px;
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 56px 24px 32px;
+}
+
+.footer-columns h2 {
+  margin: 0 0 10px;
+  color: #fff;
+  font-size: 1.3rem;
+}
+
+.footer-columns p {
+  margin: 0;
+}
+
+.footer-columns a {
+  color: #fff;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: #fff;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.footer-bottom {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 18px 24px 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  color: #b8ab9b;
+  font-size: 0.8rem;
+}
+
+.footer-bottom a {
+  color: #e9e0d4;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 760px) {
+  :root {
+    --header-height: 62px;
+  }
+
+  .site-header {
+    padding: 0 16px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .header-actions {
+    margin-left: auto;
+  }
+
+  /* The links drop down under the header when "Menu" is pressed */
+  .site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    padding: 8px 16px 16px;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  .site-nav.is-open {
+    display: flex;
+  }
+
+  .site-nav a {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.95rem;
+  }
+
+  /* An open menu makes the see-through header solid, so the links are readable */
+  .site-header.over-photo:has(.site-nav.is-open) {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .wrap {
+    padding: 64px 20px;
+  }
+
+  .footer-columns {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .site-header,
+  .button {
+    transition: none;
+  }
+}

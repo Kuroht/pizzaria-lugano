@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="pageTitleBuilder">Monte a sua pizza · Pizzaria Lugano · Chaves</title>
+  <meta name="description" content="Monte a sua pizza na Pizzaria Lugano: retire ingredientes sem custo, junte suplementos e veja o preço. Depois é só ligar: 276 325 294.">
+  <link rel="icon" href="../images/logo-v2.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cormorant+Garamond:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="builder.css">
+  <link rel="stylesheet" href="../traducoes/idioma.css">
+</head>
+<body>
+  <a href="#conteudo" class="skip-link" data-i18n="skipLink">Saltar para o conteúdo</a>
+
+  <header class="site-header">
+    <a href="index.html" class="brand"><img src="../images/logo-v2.svg" alt="" width="40" height="40"> Lugano</a>
+    <nav id="site-nav" class="site-nav" aria-label="Principal">
+      <a href="index.html#historia" data-i18n="navHistory">História</a>
+      <a href="menu.html" data-i18n="navMenu">Menu</a>
+      <a href="personalizar.html" aria-current="page" data-i18n="navBuild">Monte a sua</a>
+      <a href="index.html#visite" data-i18n="navContacts">Contactos</a>
+    </nav>
+    <div class="header-actions">
+      <a href="tel:+351276325294" class="header-call" data-i18n="call">Ligar</a>
+      <button type="button" class="menu-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    </div>
+  </header>
+
+  <!-- Builder: the pizza on the left (stays in view), the choices on the right.
+       Everything inside is filled by ../builder.js; the ids below must stay the same. -->
+  <main id="conteudo" class="page-top builder">
+    <div class="builder-art-wrap">
+      <div id="builder-art"></div>
+      <span id="builder-price" class="builder-price" data-value="0" aria-live="polite"></span>
+      <p class="drag-hint" data-i18n="dragToRotatePizza">Arraste para rodar a pizza</p>
+    </div>
+
+    <div class="builder-panel">
+      <!-- PT · EN · ES · IT · FR (traducoes/idioma.js) -->
+      <div class="language-switcher"></div>
+      <p class="hand" data-i18n="buildYourPizza">Monte a sua pizza</p>
+      <label for="pizza-select" class="select-label" data-i18n="choosePizza">Escolha a pizza</label>
+      <select id="pizza-select" class="pizza-select"></select>
+      <h1 id="builder-name" class="builder-name"></h1>
+
+      <fieldset class="remove-options">
+        <legend data-i18n="removeFree">Retirar (sem custo)</legend>
+        <div id="ingredient-options"></div>
+      </fieldset>
+
+      <h2 class="builder-subtitle" data-i18n="addExtras">Juntar suplementos</h2>
+      <div id="extra-options"></div>
+
+      <!-- What the customer reads out on the phone -->
+      <div class="builder-summary">
+        <p class="hand" data-i18n="yourOrder">O seu pedido</p>
+        <p id="builder-summary" aria-live="polite"></p>
+        <div class="summary-buttons">
+          <a href="tel:+351276325294" class="button" data-i18n="callAndOrder">Ligar e encomendar</a>
+          <!-- ../builder.js fills in the link with the order text -->
+          <a id="whatsapp-share" href="https://wa.me/" class="button button-whatsapp" target="_blank" rel="noopener" data-i18n="sendWhatsapp">Enviar por WhatsApp</a>
+        </div>
+        <p class="summary-note" data-i18n="builderNote">Só numerário · Preços com IVA incluído · Alergias ou intolerâncias? Diga-nos ao encomendar</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-columns">
+      <div>
+        <p class="footer-brand"><img src="../images/logo-v2.svg" alt="" width="44" height="44"> Lugano</p>
+        <p data-i18n="footerAboutWarm">Pizzaria e café de família, em Chaves. Feito com carinho.</p>
+      </div>
+      <div>
+        <h2 data-i18n="hours">Horário</h2>
+        <p data-i18n-html="footerHoursHtml">Quarta a domingo<br>11h30 – 22h30</p>
+      </div>
+      <div>
+        <h2 data-i18n="contacts">Contactos</h2>
+        <p><a href="tel:+351276325294">276 325 294</a><br><a href="mailto:lugano08@sapo.pt">lugano08@sapo.pt</a></p>
+      </div>
+      <div>
+        <h2 data-i18n="followUs">Siga-nos</h2>
+        <p><a href="https://www.facebook.com/pizzarialugano08" target="_blank" rel="noopener">Facebook</a><br>
+           <a href="https://www.instagram.com/pizzarialugano08" target="_blank" rel="noopener">Instagram</a></p>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2026 Pizzaria Lugano · Chaves ·
+      <a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener" data-i18n="complaintsBook">Livro de Reclamações</a> ·
+      <a href="privacidade.html" data-i18n="privacy">Privacidade</a></p>
+  </footer>
+
+  <!-- The same builder logic as the rest of the site (files in the main folder) -->
+  <script src="../menu-data.js"></script>
+  <script src="../traducoes/ingredientes.js"></script>
+  <script src="../traducoes/textos.js"></script>
+  <script src="../traducoes/textos-site.js"></script>
+  <script src="../traducoes/idioma.js"></script>
+  <script src="../pizza-art.js"></script>
+  <script src="../menu-shared.js"></script>
+  <!-- three.js for the 3D pizza. Version 0.149 is the last with a plain (non-module) build,
+       which also works when the page is opened straight from the computer. -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+  <script src="../pizza-3d-textures.js"></script>
+  <script src="../pizza-3d-shapes.js"></script>
+  <script src="../pizza-3d-textures-toppings.js"></script>
+  <script src="../pizza-3d-makers-meat.js"></script>
+  <script src="../pizza-3d-makers-veg.js"></script>
+  <script src="../pizza-3d-pieces.js"></script>
+  <script src="../pizza-3d-base.js"></script>
+  <script src="../pizza-3d-melt.js"></script>
+  <script src="../pizza-3d-steam.js"></script>
+  <script src="../pizza-3d-slice.js"></script>
+  <script src="../pizza-3d-spin.js"></script>
+  <script src="../pizza-3d.js"></script>
+  <script src="../builder-helpers.js"></script>
+  <script src="../builder.js"></script>
+  <script src="../comum/site.js"></script>
+</body>
+</html>

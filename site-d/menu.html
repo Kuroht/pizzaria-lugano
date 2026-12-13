@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu · Pizzaria Lugano · Chaves</title>
+  <meta name="description" content="Menu da Pizzaria Lugano em Chaves: 24 pizzas, das clássicas às especiais da casa. Personalize a sua e ligue para encomendar: 276 325 294.">
+  <link rel="icon" href="../images/logo-v2.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cormorant+Garamond:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="menu.css">
+  <link rel="stylesheet" href="../traducoes/idioma.css">
+</head>
+<body>
+  <a href="#conteudo" class="skip-link" data-i18n="skipLink">Saltar para o conteúdo</a>
+
+  <header class="site-header">
+    <a href="index.html" class="brand"><img src="../images/logo-v2.svg" alt="" width="40" height="40"> Lugano</a>
+    <nav id="site-nav" class="site-nav" aria-label="Principal">
+      <a href="index.html#historia" data-i18n="navHistory">História</a>
+      <a href="menu.html" aria-current="page" data-i18n="navMenu">Menu</a>
+      <a href="personalizar.html" data-i18n="navBuild">Monte a sua</a>
+      <a href="index.html#visite" data-i18n="navContacts">Contactos</a>
+    </nav>
+    <div class="header-actions">
+      <a href="tel:+351276325294" class="header-call" data-i18n="call">Ligar</a>
+      <button type="button" class="menu-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    </div>
+  </header>
+
+  <!-- Full menu: the groups are built by comum/site.js from menu-data.js -->
+  <main id="conteudo" class="page-top menu-page">
+    <div class="wrap">
+      <div class="menu-intro">
+        <p class="hand" data-i18n="ourMenu">O nosso menu</p>
+        <h1 data-i18n="pizzas">Pizzas</h1>
+        <p class="note" data-i18n="menuNote">Retirar ingredientes não tem custo · Suplementos a partir de 1,50 € · Só numerário ·
+           Alergias ou intolerâncias? Diga-nos ao encomendar</p>
+        <!-- PT · EN · ES · IT · FR (traducoes/idioma.js) -->
+        <div class="language-switcher"></div>
+        <div class="search-box">
+          <label for="menu-search" class="search-label" data-i18n="searchLabel">Procurar pizza ou ingrediente</label>
+          <input id="menu-search" class="search-input" type="search" placeholder="ex.: bacon, frango, 7…" data-i18n-placeholder="searchPlaceholder">
+        </div>
+      </div>
+
+      <nav id="category-links" class="category-links" aria-label="Grupos do menu"></nav>
+      <div id="menu-groups"></div>
+      <p id="menu-empty" class="menu-empty" hidden data-i18n="menuEmpty">Nenhuma pizza encontrada. Experimente outra palavra.</p>
+      <noscript><p>Para ver o menu, ative o JavaScript ou ligue para 276 325 294.</p></noscript>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-columns">
+      <div>
+        <p class="footer-brand"><img src="../images/logo-v2.svg" alt="" width="44" height="44"> Lugano</p>
+        <p data-i18n="footerAboutWarm">Pizzaria e café de família, em Chaves. Feito com carinho.</p>
+      </div>
+      <div>
+        <h2 data-i18n="hours">Horário</h2>
+        <p data-i18n-html="footerHoursHtml">Quarta a domingo<br>11h30 – 22h30</p>
+      </div>
+      <div>
+        <h2 data-i18n="contacts">Contactos</h2>
+        <p><a href="tel:+351276325294">276 325 294</a><br><a href="mailto:lugano08@sapo.pt">lugano08@sapo.pt</a></p>
+      </div>
+      <div>
+        <h2 data-i18n="followUs">Siga-nos</h2>
+        <p><a href="https://www.facebook.com/pizzarialugano08" target="_blank" rel="noopener">Facebook</a><br>
+           <a href="https://www.instagram.com/pizzarialugano08" target="_blank" rel="noopener">Instagram</a></p>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2026 Pizzaria Lugano · Chaves ·
+      <a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener" data-i18n="complaintsBook">Livro de Reclamações</a> ·
+      <a href="privacidade.html" data-i18n="privacy">Privacidade</a></p>
+  </footer>
+
+  <script src="../menu-data.js"></script>
+  <script src="../traducoes/ingredientes.js"></script>
+  <script src="../traducoes/textos.js"></script>
+  <script src="../traducoes/idioma.js"></script>
+  <script src="../comum/site.js"></script>
+</body>
+</html>

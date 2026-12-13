@@ -1,0 +1,143 @@
+// Translations of the fixed texts on the printed menu, the QR cards and the online menu pages.
+// In the HTML, an element with data-i18n="key" gets the text for that key.
+// Keys ending in "Html" may contain simple tags like <strong> or <br>.
+
+const textTranslations = {
+  // ---------- Shared ----------
+  tagline: { pt: "Pizzaria · Café · Chaves", en: "Pizzeria · Café · Chaves", es: "Pizzería · Café · Chaves", it: "Pizzeria · Caffè · Chaves", fr: "Pizzeria · Café · Chaves" },
+  orders: { pt: "Encomendas", en: "Orders", es: "Pedidos", it: "Ordinazioni", fr: "Commandes" },
+  // Visitors from abroad need the country code to call.
+  phone: { pt: "276 325 294", en: "+351 276 325 294", es: "+351 276 325 294", it: "+351 276 325 294", fr: "+351 276 325 294" },
+  numberPrefix: { pt: "Nº", en: "No.", es: "N.º", it: "N.", fr: "N°" },
+  vegetarianTag: { pt: "Vegetariana", en: "Vegetarian", es: "Vegetariana", it: "Vegetariana", fr: "Végétarienne" },
+  personalise: { pt: "Personalizar →", en: "Customise →", es: "Personalizar →", it: "Personalizza →", fr: "Personnaliser →" },
+
+  // ---------- Printed menu ----------
+  ourPizzas: { pt: "As nossas pizzas", en: "Our pizzas", es: "Nuestras pizzas", it: "Le nostre pizze", fr: "Nos pizzas" },
+  vegetarianShort: { pt: "vegetariana", en: "vegetarian", es: "vegetariana", it: "vegetariana", fr: "végétarienne" },
+  pricesNote: {
+    pt: "Preços com IVA incluído · Retirar ingredientes não tem custo",
+    en: "Prices include VAT · Removing ingredients is free",
+    es: "Precios con IVA incluido · Quitar ingredientes no tiene coste",
+    it: "Prezzi IVA inclusa · Togliere ingredienti è gratis",
+    fr: "Prix TTC · Retirer des ingrédients est gratuit",
+  },
+  supplements: { pt: "Suplementos", en: "Extra toppings", es: "Suplementos", it: "Supplementi", fr: "Suppléments" },
+  supplementsNote: {
+    pt: "Cada suplemento acresce ao preço da pizza · Restantes suplementos: 1,50 €",
+    en: "Each extra topping is added to the pizza price · Other toppings: 1,50 €",
+    es: "Cada suplemento se suma al precio de la pizza · Otros suplementos: 1,50 €",
+    it: "Ogni supplemento si aggiunge al prezzo della pizza · Altri supplementi: 1,50 €",
+    fr: "Chaque supplément s'ajoute au prix de la pizza · Autres suppléments : 1,50 €",
+  },
+  howToOrder: { pt: "Como encomendar", en: "How to order", es: "Cómo pedir", it: "Come ordinare", fr: "Comment commander" },
+  howToOrderHtml: {
+    pt: "Ligue para o <strong>276 325 294</strong>, diga o número da pizza e as alterações que quiser. Depois é só passar para levantar.",
+    en: "Call <strong>+351 276 325 294</strong>, tell us the pizza number and any changes you'd like. Then just come and pick it up.",
+    es: "Llame al <strong>+351 276 325 294</strong>, díganos el número de la pizza y los cambios que quiera. Después solo tiene que pasar a recogerla.",
+    it: "Chiami il <strong>+351 276 325 294</strong>, ci dica il numero della pizza e le modifiche che desidera. Poi passi a ritirarla.",
+    fr: "Appelez le <strong>+351 276 325 294</strong>, indiquez le numéro de la pizza et les modifications souhaitées. Il ne reste plus qu'à venir la chercher.",
+  },
+  hours: { pt: "Horário", en: "Opening hours", es: "Horario", it: "Orari", fr: "Horaires" },
+  hoursHtml: {
+    pt: "Quarta a domingo, 11h30 – 22h30<br>Segunda e terça: descanso semanal",
+    en: "Wednesday to Sunday, 11:30 am – 10:30 pm<br>Closed on Mondays and Tuesdays",
+    es: "De miércoles a domingo, 11:30 – 22:30<br>Lunes y martes: cerrado",
+    it: "Da mercoledì a domenica, 11:30 – 22:30<br>Lunedì e martedì: chiuso",
+    fr: "Du mercredi au dimanche, 11h30 – 22h30<br>Fermé le lundi et le mardi",
+  },
+  hoursShort: {
+    pt: "Quarta a domingo · 11h30 – 22h30",
+    en: "Wednesday to Sunday · 11:30 am – 10:30 pm",
+    es: "Miércoles a domingo · 11:30 – 22:30",
+    it: "Mercoledì–domenica · 11:30 – 22:30",
+    fr: "Mercredi au dimanche · 11h30 – 22h30",
+  },
+  whereWeAre: { pt: "Onde estamos", en: "Where to find us", es: "Dónde estamos", it: "Dove siamo", fr: "Où nous trouver" },
+  paymentHtml: {
+    pt: "<strong>Só numerário</strong> · Alergias ou intolerâncias? Diga-nos ao encomendar.<br>Recipientes para levar: preço na loja.",
+    en: "<strong>Cash only</strong> · Allergies or intolerances? Tell us when you order.<br>Take-away containers: price in store.",
+    es: "<strong>Solo efectivo</strong> · ¿Alergias o intolerancias? Díganoslo al pedir.<br>Envases para llevar: precio en la tienda.",
+    it: "<strong>Solo contanti</strong> · Allergie o intolleranze? Ce lo dica quando ordina.<br>Contenitori da asporto: prezzo in negozio.",
+    fr: "<strong>Espèces uniquement</strong> · Allergies ou intolérances ? Dites-le-nous en commandant.<br>Emballages à emporter : prix en boutique.",
+  },
+  seeUsOnline: { pt: "Veja-nos online", en: "Find us online", es: "Encuéntrenos en internet", it: "Seguiteci online", fr: "Retrouvez-nous en ligne" },
+  pointCamera: {
+    pt: "Aponte a câmara do telemóvel",
+    en: "Point your phone camera here",
+    es: "Apunte la cámara del móvil",
+    it: "Inquadri con la fotocamera del telefono",
+    fr: "Scannez avec l'appareil photo de votre téléphone",
+  },
+
+  // ---------- Online menu pages ----------
+  skipLink: { pt: "Saltar para o conteúdo", en: "Skip to content", es: "Saltar al contenido", it: "Vai al contenuto", fr: "Aller au contenu" },
+  navHistory: { pt: "História", en: "Our story", es: "Historia", it: "La nostra storia", fr: "Notre histoire" },
+  navMenu: { pt: "Menu", en: "Menu", es: "Carta", it: "Menù", fr: "Carte" },
+  navTheMenu: { pt: "O menu", en: "The menu", es: "La carta", it: "Il menù", fr: "La carte" },
+  navBuild: { pt: "Monte a sua", en: "Build your own", es: "Crea la tuya", it: "Crea la tua", fr: "Composez la vôtre" },
+  navContacts: { pt: "Contactos", en: "Contact", es: "Contacto", it: "Contatti", fr: "Contact" },
+  navVisit: { pt: "Visite-nos", en: "Visit us", es: "Visítenos", it: "Vieni a trovarci", fr: "Venez nous voir" },
+  call: { pt: "Ligar", en: "Call", es: "Llamar", it: "Chiama", fr: "Appeler" },
+  ourMenu: { pt: "O nosso menu", en: "Our menu", es: "Nuestra carta", it: "Il nostro menù", fr: "Notre carte" },
+  pizzas: { pt: "Pizzas", en: "Pizzas", es: "Pizzas", it: "Pizze", fr: "Pizzas" },
+  menuNote: {
+    pt: "Retirar ingredientes não tem custo · Suplementos a partir de 1,50 € · Só numerário · Alergias ou intolerâncias? Diga-nos ao encomendar",
+    en: "Removing ingredients is free · Extra toppings from 1,50 € · Cash only · Allergies or intolerances? Tell us when you order",
+    es: "Quitar ingredientes no tiene coste · Suplementos desde 1,50 € · Solo efectivo · ¿Alergias o intolerancias? Díganoslo al pedir",
+    it: "Togliere ingredienti è gratis · Supplementi da 1,50 € · Solo contanti · Allergie o intolleranze? Ce lo dica quando ordina",
+    fr: "Retirer des ingrédients est gratuit · Suppléments à partir de 1,50 € · Espèces uniquement · Allergies ou intolérances ? Dites-le-nous en commandant",
+  },
+  menuNoteLong: {
+    pt: "{pizzaCount} pizzas feitas no momento. Retirar ingredientes não tem custo · Suplementos a partir de 1,50 € · Só numerário · Alergias ou intolerâncias? Diga-nos ao encomendar. Encomendas: 276 325 294.",
+    en: "{pizzaCount} pizzas made to order. Removing ingredients is free · Extra toppings from 1,50 € · Cash only · Allergies or intolerances? Tell us when you order. Orders: +351 276 325 294.",
+    es: "{pizzaCount} pizzas hechas al momento. Quitar ingredientes no tiene coste · Suplementos desde 1,50 € · Solo efectivo · ¿Alergias o intolerancias? Díganoslo al pedir. Pedidos: +351 276 325 294.",
+    it: "{pizzaCount} pizze preparate al momento. Togliere ingredienti è gratis · Supplementi da 1,50 € · Solo contanti · Allergie o intolleranze? Ce lo dica quando ordina. Ordinazioni: +351 276 325 294.",
+    fr: "{pizzaCount} pizzas préparées à la minute. Retirer des ingrédients est gratuit · Suppléments à partir de 1,50 € · Espèces uniquement · Allergies ou intolérances ? Dites-le-nous en commandant. Commandes : +351 276 325 294.",
+  },
+  searchLabel: { pt: "Procurar pizza ou ingrediente", en: "Search for a pizza or ingredient", es: "Buscar pizza o ingrediente", it: "Cerca una pizza o un ingrediente", fr: "Chercher une pizza ou un ingrédient" },
+  searchPlaceholder: { pt: "ex.: bacon, frango, 7…", en: "e.g. bacon, chicken, 7…", es: "ej.: bacon, pollo, 7…", it: "es.: pollo, funghi, 7…", fr: "ex. : bacon, poulet, 7…" },
+  menuEmpty: {
+    pt: "Nenhuma pizza encontrada. Experimente outra palavra.",
+    en: "No pizzas found. Try another word.",
+    es: "No se ha encontrado ninguna pizza. Pruebe con otra palabra.",
+    it: "Nessuna pizza trovata. Provi con un'altra parola.",
+    fr: "Aucune pizza trouvée. Essayez un autre mot.",
+  },
+  printMenu: { pt: "Imprimir o menu", en: "Print the menu", es: "Imprimir la carta", it: "Stampa il menù", fr: "Imprimer la carte" },
+  buildYourPizza: { pt: "Monte a sua pizza", en: "Build your pizza", es: "Crea tu pizza", it: "Crea la tua pizza", fr: "Composez votre pizza" },
+  orCallNow: { pt: "Ou ligue já: 276 325 294", en: "Or call now: +351 276 325 294", es: "O llame ya: +351 276 325 294", it: "Oppure chiami ora: +351 276 325 294", fr: "Ou appelez : +351 276 325 294" },
+  footerAbout: { pt: "Pizzaria e café de família, em Chaves.", en: "A family pizzeria and café in Chaves.", es: "Pizzería y café familiar en Chaves.", it: "Pizzeria e caffè di famiglia a Chaves.", fr: "Pizzeria et café familial à Chaves." },
+  footerAboutWarm: {
+    pt: "Pizzaria e café de família, em Chaves. Feito com carinho.",
+    en: "A family pizzeria and café in Chaves. Made with love.",
+    es: "Pizzería y café familiar en Chaves. Hecho con cariño.",
+    it: "Pizzeria e caffè di famiglia a Chaves. Fatto con amore.",
+    fr: "Pizzeria et café familial à Chaves. Fait avec amour.",
+  },
+  footerHoursHtml: {
+    pt: "Quarta a domingo<br>11h30 – 22h30",
+    en: "Wednesday to Sunday<br>11:30 am – 10:30 pm",
+    es: "Miércoles a domingo<br>11:30 – 22:30",
+    it: "Mercoledì–domenica<br>11:30 – 22:30",
+    fr: "Mercredi au dimanche<br>11h30 – 22h30",
+  },
+  footerHoursLongHtml: {
+    pt: "Quarta a domingo<br>11h30 – 22h30<br>Segunda e terça: descanso",
+    en: "Wednesday to Sunday<br>11:30 am – 10:30 pm<br>Closed Mon & Tue",
+    es: "Miércoles a domingo<br>11:30 – 22:30<br>Lunes y martes: cerrado",
+    it: "Mercoledì–domenica<br>11:30 – 22:30<br>Lunedì e martedì: chiuso",
+    fr: "Mercredi au dimanche<br>11h30 – 22h30<br>Fermé lundi et mardi",
+  },
+  contacts: { pt: "Contactos", en: "Contact", es: "Contacto", it: "Contatti", fr: "Contact" },
+  followUs: { pt: "Siga-nos", en: "Follow us", es: "Síguenos", it: "Seguici", fr: "Suivez-nous" },
+  privacy: { pt: "Privacidade", en: "Privacy", es: "Privacidad", it: "Privacy", fr: "Confidentialité" },
+  // The official name of the complaints book stays in Portuguese; the other languages explain it.
+  complaintsBook: {
+    pt: "Livro de Reclamações",
+    en: "Livro de Reclamações (complaints book)",
+    es: "Livro de Reclamações (libro de reclamaciones)",
+    it: "Livro de Reclamações (libro dei reclami)",
+    fr: "Livro de Reclamações (livre de réclamations)",
+  },
+};

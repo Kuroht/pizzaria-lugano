@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="pageTitlePrivacy">Privacidade · Pizzaria Lugano · Chaves</title>
+  <meta name="description" content="Como o site da Pizzaria Lugano trata os dados de quem o visita.">
+  <link rel="icon" href="../images/logo-v2.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cormorant+Garamond:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Only this page: a narrow column of text, easy to read */
+    .legal { max-width: 720px; }
+    .legal h1 { margin: 4px 0 24px; font-size: clamp(2.8rem, 7vw, 4rem); }
+    .legal h2 { margin: 36px 0 8px; font-size: 1.7rem; }
+    .legal .updated { color: var(--muted); font-size: 0.9rem; }
+  </style>
+  <link rel="stylesheet" href="../traducoes/idioma.css">
+</head>
+<body>
+  <a href="#conteudo" class="skip-link" data-i18n="skipLink">Saltar para o conteúdo</a>
+
+  <header class="site-header">
+    <a href="index.html" class="brand"><img src="../images/logo-v2.svg" alt="" width="40" height="40"> Lugano</a>
+    <nav id="site-nav" class="site-nav" aria-label="Principal">
+      <a href="index.html#historia" data-i18n="navHistory">História</a>
+      <a href="menu.html" data-i18n="navMenu">Menu</a>
+      <a href="personalizar.html" data-i18n="navBuild">Monte a sua</a>
+      <a href="index.html#visite" data-i18n="navContacts">Contactos</a>
+    </nav>
+    <div class="header-actions">
+      <a href="tel:+351276325294" class="header-call" data-i18n="call">Ligar</a>
+      <button type="button" class="menu-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    </div>
+  </header>
+
+  <!-- TODO: the family should read and approve this text before the site goes online. -->
+  <main id="conteudo" class="page-top">
+    <div class="wrap legal">
+      <p class="hand" data-i18n="privacy">Privacidade</p>
+      <h1 data-i18n="privacyTitleD">Os seus dados neste site</h1>
+      <!-- PT · EN · ES · IT · FR (traducoes/idioma.js) -->
+      <div class="language-switcher"></div>
+      <p data-i18n="privacyIntroD">Este site serve para conhecer a Pizzaria Lugano, ver o menu e montar a sua pizza.
+         Não pedimos nenhum dado pessoal: não há formulários, contas nem encomendas online.</p>
+
+      <h2 data-i18n="cookies">Cookies</h2>
+      <p data-i18n="cookiesTextD">O site não usa cookies próprios, nem ferramentas de estatísticas ou publicidade.</p>
+      <p data-i18n="languageStorageNote">Se escolher um idioma, essa escolha fica guardada apenas no seu navegador, para a próxima visita. Não nos é enviada.</p>
+
+      <h2 data-i18n="thirdPartiesD">Serviços de terceiros</h2>
+      <p data-i18n="thirdPartiesTextD">Para mostrar o site, o seu navegador vai buscar alguns ficheiros a outros serviços.
+         Ao fazê-lo, esses serviços ficam a saber o endereço IP do seu dispositivo:</p>
+      <ul>
+        <li data-i18n-html="privacyFontsDHtml"><strong>Google Fonts</strong>, para os tipos de letra.</li>
+        <li data-i18n-html="privacyJsdelivrDHtml"><strong>jsDelivr</strong>, para a biblioteca que desenha a pizza em 3D.</li>
+        <li data-i18n-html="privacyMapsDHtml"><strong>Google Maps</strong>, só se carregar em “Ver no mapa”.</li>
+        <li data-i18n-html="privacyWhatsappDHtml"><strong>WhatsApp</strong>, só se carregar em “Enviar por WhatsApp”.</li>
+      </ul>
+
+      <h2 data-i18n="contact">Contacto</h2>
+      <p data-i18n-html="privacyContactDHtml">Para qualquer questão sobre privacidade, escreva para
+         <a href="mailto:lugano08@sapo.pt">lugano08@sapo.pt</a> ou ligue para <a href="tel:+351276325294">276 325 294</a>.</p>
+
+      <p class="updated" data-i18n="lastUpdated">Última atualização: dezembro de 2026.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-columns">
+      <div>
+        <p class="footer-brand"><img src="../images/logo-v2.svg" alt="" width="44" height="44"> Lugano</p>
+        <p data-i18n="footerAboutWarm">Pizzaria e café de família, em Chaves. Feito com carinho.</p>
+      </div>
+      <div>
+        <h2 data-i18n="hours">Horário</h2>
+        <p data-i18n-html="footerHoursHtml">Quarta a domingo<br>11h30 – 22h30</p>
+      </div>
+      <div>
+        <h2 data-i18n="contacts">Contactos</h2>
+        <p><a href="tel:+351276325294">276 325 294</a><br><a href="mailto:lugano08@sapo.pt">lugano08@sapo.pt</a></p>
+      </div>
+      <div>
+        <h2 data-i18n="followUs">Siga-nos</h2>
+        <p><a href="https://www.facebook.com/pizzarialugano08" target="_blank" rel="noopener">Facebook</a><br>
+           <a href="https://www.instagram.com/pizzarialugano08" target="_blank" rel="noopener">Instagram</a></p>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2026 Pizzaria Lugano · Chaves ·
+      <a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener" data-i18n="complaintsBook">Livro de Reclamações</a> ·
+      <a href="privacidade.html" aria-current="page" data-i18n="privacy">Privacidade</a></p>
+  </footer>
+
+  <script src="../menu-data.js"></script>
+  <script src="../traducoes/ingredientes.js"></script>
+  <script src="../traducoes/textos.js"></script>
+  <script src="../traducoes/textos-site.js"></script>
+  <script src="../traducoes/idioma.js"></script>
+  <script src="../comum/site.js"></script>
+</body>
+</html>

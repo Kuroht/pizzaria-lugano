@@ -1,0 +1,125 @@
+/* Design styles you can compare with the switcher (theme.js).
+   "Forno" (dark and warm) is the default in styles.css. Each style below only
+   changes colours, fonts and a few details; the page content stays the same. */
+
+/* ---------- Clássico italiano: cream, red and green, serif fonts, checkered tablecloth ---------- */
+:root[data-theme="classico"] {
+  --red: #b3261e;
+  --red-dark: #8c1d17;
+  --gold: #2f7a3e; /* green, like the Italian flag */
+  --dark: #23331f;
+  --cream: #f8f3e6;
+  --card: #fffdf7;
+  --line: #e3d8c2;
+  --font-body: "Lora", Georgia, serif;
+
+  --header-bg: rgba(248, 243, 230, 0.95);
+  --hero-bg: radial-gradient(circle at 70% 50%, #fffaf0 0%, #efe3c9 70%);
+  --hero-text: #2b2118;
+  --hero-accent: #2f7a3e;
+  --stage-bg: radial-gradient(circle, #fff8ea 0%, #e8d9bb 75%);
+  --stage-text: #2b2118;
+  --badge-bg: #2f7a3e;
+  --badge-text: #ffffff;
+  --footer-link: #f1d27a;
+  --radius: 6px;
+}
+
+/* Red-and-white checkered strip at the bottom of the banner, like a tablecloth */
+:root[data-theme="classico"] .hero {
+  position: relative;
+}
+
+:root[data-theme="classico"] .hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 24px; /* two rows of squares */
+  background: repeating-conic-gradient(#b3261e 0% 25%, #ffffff 0% 50%) 0 0 / 24px 24px;
+}
+
+/* ---------- Moderno e fresco: white, bold red, rounded shapes, sans-serif ---------- */
+:root[data-theme="moderno"] {
+  --red: #e4312b;
+  --red-dark: #b8231e;
+  --gold: #ffd166;
+  --dark: #1d1d1f;
+  --cream: #ffffff;
+  --card: #ffffff;
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --line: #ececec;
+  --font-heading: "Poppins", Arial, sans-serif;
+  --font-body: "Inter", Arial, sans-serif;
+
+  --header-bg: rgba(255, 255, 255, 0.95);
+  --hero-bg: linear-gradient(135deg, #e4312b 0%, #ff6b3d 100%);
+  --hero-text: #ffffff;
+  --hero-accent: #ffd166;
+  --stage-bg: linear-gradient(160deg, #fff1ec 0%, #ffd9cc 100%);
+  --stage-text: #1d1d1f;
+  --badge-bg: #e4312b;
+  --badge-text: #ffffff;
+  --footer-link: #ffd166;
+  --radius: 22px;
+}
+
+:root[data-theme="moderno"] h1,
+:root[data-theme="moderno"] h2,
+:root[data-theme="moderno"] h3 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Cards float with a soft shadow instead of a border */
+:root[data-theme="moderno"] .menu-item,
+:root[data-theme="moderno"] .notice,
+:root[data-theme="moderno"] .builder-summary {
+  border-color: transparent;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.07);
+}
+
+/* On the red banner, the red button would disappear, so it turns white */
+:root[data-theme="moderno"] .hero .button-red {
+  background: #ffffff;
+  color: var(--red);
+}
+
+/* ---------- The style switcher itself (bottom-left corner) ---------- */
+.theme-switcher {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: rgba(0, 0, 0, 0.75);
+  border-radius: 999px;
+  color: #ffffff;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 0.8rem;
+}
+
+.theme-switcher span {
+  padding: 0 6px 0 8px;
+}
+
+.theme-switcher button {
+  padding: 6px 10px;
+  background: transparent;
+  color: #ffffff;
+  font: inherit;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.theme-switcher button[aria-pressed="true"] {
+  background: #ffffff;
+  color: #1d1d1f;
+  font-weight: 600;
+}

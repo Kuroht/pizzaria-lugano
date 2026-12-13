@@ -1,0 +1,46 @@
+/* The PT · EN · ES · IT · FR switcher. It uses the page's own text colour and font,
+   so it fits both site versions and the printed pages. */
+.language-switcher {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 12px 0;
+}
+
+.language-switcher a {
+  padding: 4px 10px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  opacity: 0.6;
+}
+
+.language-switcher a:hover,
+.language-switcher a[aria-current="true"] {
+  opacity: 1;
+}
+
+.language-switcher a[aria-current="true"] {
+  background: currentColor;
+}
+
+/* Text on the selected (filled) button: shows the page background colour through */
+.language-switcher a[aria-current="true"] {
+  color: inherit;
+  -webkit-text-fill-color: #ffffff;
+}
+
+/* On a dark photo (home page of version D) the selected button is light, so its text must be dark */
+.language-switcher.on-dark a[aria-current="true"] {
+  -webkit-text-fill-color: #231c17;
+}
+
+@media print {
+  .language-switcher {
+    display: none;
+  }
+}

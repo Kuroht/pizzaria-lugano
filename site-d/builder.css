@@ -1,0 +1,271 @@
+/* Site version D: the "Monte a sua pizza" page (personalizar.html).
+   The checkboxes, pizza and summary are created by ../builder.js and ../builder-helpers.js. */
+
+.builder {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 48px;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+  padding-bottom: 80px;
+}
+
+/* ---------- The pizza stage: stays in view while scrolling the options ---------- */
+.builder-art-wrap {
+  position: sticky;
+  top: calc(var(--header-height) + 24px);
+  z-index: 5;
+  margin-top: 40px;
+  padding: 28px;
+  background: radial-gradient(circle, #5a2a1a 0%, #1f1612 72%);
+  box-shadow: 0 16px 40px rgba(35, 28, 23, 0.25);
+}
+
+#builder-art {
+  width: min(440px, 100%);
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+
+.builder-price {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 6px 16px;
+  background: var(--paper);
+  color: var(--red);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* Only shown when the 3D pizza is working (../builder.js adds .is-3d) */
+.drag-hint {
+  display: none;
+  margin: 10px 0 0;
+  color: #f1e8da;
+  font-size: 0.85rem;
+  text-align: center;
+  opacity: 0.75;
+}
+
+.builder-art-wrap.is-3d .drag-hint {
+  display: block;
+}
+
+.pizza-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y; /* phones: sideways turns the pizza, up/down still scrolls */
+}
+
+/* ---------- 2D drawn pizza (fallback when 3D isn't possible) ---------- */
+.pizza-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pizza-art .layer {
+  transition: opacity 0.4s;
+}
+
+.pizza-art .layer.is-off {
+  opacity: 0;
+}
+
+.pizza-art .piece {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: drop-in 0.5s cubic-bezier(0.3, 1.4, 0.6, 1) both;
+}
+
+.pizza-art .topping.leaving .piece {
+  animation: lift-off 0.3s ease-in forwards;
+  animation-delay: 0s !important;
+}
+
+@keyframes drop-in {
+  from { opacity: 0; transform: translateY(-40px) scale(1.8); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes lift-off {
+  to { opacity: 0; transform: translateY(-30px) scale(1.5); }
+}
+
+/* ---------- The choices ---------- */
+.builder-panel {
+  padding-top: 40px;
+}
+
+.select-label {
+  display: block;
+  margin: 8px 0 6px;
+  font-weight: 600;
+}
+
+.pizza-select {
+  width: 100%;
+  max-width: 420px;
+  padding: 12px 14px;
+  font: inherit;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.pizza-select:focus {
+  outline: 2px solid var(--red);
+  outline-offset: 1px;
+}
+
+.builder-name {
+  margin: 20px 0 8px;
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
+}
+
+.builder-panel fieldset {
+  margin: 18px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.builder-panel legend {
+  margin-bottom: 8px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.builder-subtitle {
+  margin: 36px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 2rem;
+}
+
+/* Pill-shaped checkboxes */
+.option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 6px 4px 0;
+  padding: 6px 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.option input {
+  margin: 0;
+  accent-color: var(--red);
+}
+
+.option:has(input:checked) {
+  background: #fbece8;
+  border-color: var(--red);
+}
+
+.option:has(input:focus-visible) {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+/* Removed ingredients look crossed out */
+.remove-options .option:not(:has(input:checked)) {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+
+.option-price {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+/* ---------- The order summary ---------- */
+.builder-summary {
+  margin-top: 36px;
+  padding: 24px;
+  background: var(--warm);
+  border-top: 3px solid var(--red);
+}
+
+#builder-summary {
+  margin: 4px 0 16px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.summary-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.button-whatsapp {
+  background: #1f8f4e;
+  border-color: #1f8f4e;
+}
+
+.button-whatsapp:hover {
+  background: #17703c;
+  border-color: #17703c;
+}
+
+.summary-note {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ---------- Phones: the pizza stays small at the top ---------- */
+@media (max-width: 760px) {
+  .builder {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .builder-art-wrap {
+    top: var(--header-height);
+    margin: 0 -16px;
+    padding: 12px;
+  }
+
+  #builder-art {
+    width: 190px;
+  }
+
+  .builder-price {
+    top: 10px;
+    right: 10px;
+    font-size: 1.2rem;
+  }
+
+  .builder-panel {
+    padding-top: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pizza-art .layer,
+  .option {
+    transition: none;
+  }
+
+  .pizza-art .piece,
+  .pizza-art .topping.leaving .piece {
+    animation: none;
+  }
+}

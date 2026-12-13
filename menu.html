@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu · Pizzaria Lugano</title>
+  <meta name="description" content="Menu completo da Pizzaria Lugano em Chaves: 24 pizzas que pode personalizar.">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Lora:wght@400;600&family=Playfair+Display:wght@700;900&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="themes.css">
+  <!-- Style switcher (temporary, for choosing a design). In <head> so the page does not flash. -->
+  <script src="theme.js"></script>
+</head>
+<body>
+
+  <!-- Same header as the other pages -->
+  <header class="site-header">
+    <a href="index.html" class="logo"><img src="images/logo.svg" alt="" width="40" height="40"> <span>Lugano</span></a>
+    <nav>
+      <a href="menu.html" aria-current="page">Menu</a>
+      <a href="personalizar.html">Monte a sua</a>
+      <a href="index.html#visite">Contactos</a>
+      <a href="tel:+351276325294" class="button button-red header-call">Ligar</a>
+    </nav>
+  </header>
+
+  <!-- Full menu: cards are built by menu.js from the data in menu-data.js -->
+  <main class="section">
+    <p class="eyebrow">O nosso menu</p>
+    <h1 class="page-title">Todas as pizzas</h1>
+    <p>Escolha uma pizza e carregue em <strong>Personalizar</strong> para retirar ingredientes (sem custo)
+       ou juntar suplementos. Depois é só ligar e dizer o resumo.</p>
+
+    <label for="menu-search" class="search-label">Procurar pizza ou ingrediente</label>
+    <input id="menu-search" class="search-input" type="search" placeholder="ex.: bacon, frango, 7…">
+
+    <p class="info">Não dispomos de Multibanco · Preços com IVA incluído · Recipientes para levar: preço na loja</p>
+    <!-- Quick links to each group, then one section per group (built by menu.js) -->
+    <nav id="category-links" class="category-links" aria-label="Categorias do menu"></nav>
+    <div id="menu-categories"></div>
+    <p id="menu-empty" class="info" hidden>Nenhuma pizza encontrada. Experimente outra palavra.</p>
+    <noscript><p>Para ver o menu, ative o JavaScript ou ligue para 276 325 294.</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <img src="images/logo.svg" alt="Logótipo da Pizzaria Lugano" width="72" height="72">
+    <p class="footer-links">
+      <a href="https://www.facebook.com/pizzarialugano08" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.instagram.com/pizzarialugano08" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tripadvisor.pt/Restaurant_Review-g315901-d5959200-Reviews-Pizzaria_Lugano-Chaves_Vila_Real_District_Northern_Portugal.html" target="_blank" rel="noopener">TripAdvisor</a>
+    </p>
+    <p>© 2026 Pizzaria Lugano · Chaves</p>
+  </footer>
+
+  <a href="tel:+351276325294" class="call-fab">Ligar</a>
+
+  <script src="menu-data.js"></script>
+  <script src="pizza-art.js"></script>
+  <script src="menu-shared.js"></script>
+  <script src="menu.js"></script>
+  <script src="menu-search.js"></script>
+</body>
+</html>

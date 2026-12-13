@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exemplo B · Família · Pizzaria Lugano</title>
+  <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Lora:wght@400;600&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <!-- EXAMPLE B: warm and personal. Old-paper colours, photos like printed snapshots,
+       the family story right at the top. Styles are inside this file because it's only an example. -->
+  <style>
+    :root {
+      --paper: #f4ecdd;
+      --paper-dark: #e9dcc4;
+      --ink: #3a2a1e;
+      --red: #9c2a1c;
+      --green: #3f5d3a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; color: var(--ink); font-family: "Lora", Georgia, serif; line-height: 1.75;
+      /* faint paper grain */
+      background: var(--paper) radial-gradient(rgba(0,0,0,0.035) 1px, transparent 1px) 0 0 / 6px 6px;
+    }
+    h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; line-height: 1.1; }
+    a { color: var(--red); }
+    .hand { font-family: "Caveat", cursive; color: var(--red); font-size: 1.6rem; }
+
+    header {
+      display: flex; justify-content: space-between; align-items: center; padding: 14px 28px;
+      border-bottom: 2px solid var(--ink);
+    }
+    header .brand { display: flex; align-items: center; gap: 10px; font-family: "Playfair Display", serif; font-weight: 900; font-size: 1.5rem; text-decoration: none; color: var(--ink); }
+    header nav a { margin-left: 20px; color: var(--ink); text-decoration: none; font-weight: 600; }
+    .call { padding: 8px 18px; background: var(--red); color: #fff !important; border-radius: 4px; }
+
+    /* Hero: headline + a photo like a printed snapshot, slightly tilted */
+    .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; max-width: 1100px; margin: 0 auto; padding: 72px 24px; }
+    .hero h1 { font-size: clamp(2.8rem, 6vw, 4.6rem); margin: 4px 0 16px; }
+    .hero p { font-size: 1.15rem; }
+    .snapshot { background: #fff; padding: 14px 14px 56px; box-shadow: 0 12px 30px rgba(58,42,30,0.25); transform: rotate(2.5deg); position: relative; }
+    .snapshot img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; filter: sepia(0.25) saturate(1.1); }
+    .snapshot .hand { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; }
+    .button { display: inline-block; margin: 8px 12px 0 0; padding: 12px 26px; border: 2px solid var(--ink); color: var(--ink); text-decoration: none; font-weight: 600; }
+    .button-red { background: var(--red); border-color: var(--red); color: #fff; }
+
+    /* A stamp-like reopening notice */
+    .stamp { display: inline-block; margin-bottom: 12px; padding: 6px 14px; border: 2px dashed var(--red); color: var(--red); font-weight: 600; transform: rotate(-2deg); }
+
+    /* Story with a big quote */
+    .story { background: var(--paper-dark); padding: 80px 24px; }
+    .story-inner { max-width: 760px; margin: 0 auto; }
+    .story blockquote { margin: 0 0 32px; font-family: "Playfair Display", serif; font-size: clamp(1.6rem, 3.5vw, 2.4rem); line-height: 1.3; }
+
+    /* Simple timeline (no years until the family confirms them) */
+    .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+    .moment { border-top: 3px solid var(--red); padding-top: 12px; }
+    .moment h3 { margin: 0 0 6px; font-size: 1.3rem; }
+
+    /* Menu: three house favourites as snapshots, then a link to the full menu */
+    .favourites { max-width: 1100px; margin: 0 auto; padding: 80px 24px; text-align: center; }
+    .favourites h2 { font-size: 2.6rem; margin: 0 0 40px; }
+    .fav-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; text-align: left; }
+    .fav { background: #fff; padding: 12px 12px 20px; box-shadow: 0 8px 20px rgba(58,42,30,0.15); }
+    .fav:nth-child(1) { transform: rotate(-1.5deg); }
+    .fav:nth-child(3) { transform: rotate(1.5deg); }
+    .fav img, .fav .no-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: var(--paper-dark); }
+    .fav .no-photo { display: grid; place-items: center; font-family: "Caveat", cursive; font-size: 1.6rem; color: var(--muted, #8a7a66); }
+    .fav h3 { margin: 12px 0 4px; }
+    .fav p { margin: 0; font-size: 0.95rem; }
+
+    .visit { border-top: 2px solid var(--ink); max-width: 1100px; margin: 0 auto; padding: 48px 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .visit h3 { margin: 0 0 6px; }
+    footer { text-align: center; padding: 24px; font-size: 0.9rem; }
+
+    @media (max-width: 760px) {
+      .hero, .timeline, .fav-grid, .visit { grid-template-columns: 1fr; }
+      header nav a:not(.call) { display: none; }
+    }
+    /* Builder invitation */
+    .builder-cta { text-align: center; padding: 80px 24px; background: var(--paper-dark); } .builder-cta h2 { font-size: 2.8rem; margin: 0 0 12px; } .builder-cta p { max-width: 560px; margin: 0 auto 24px; } .cta-label { font-family: 'Caveat', cursive; color: var(--red); font-size: 1.6rem; margin: 0; } .cta-button { display: inline-block; padding: 12px 28px; background: var(--red); color: #fff; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#" class="brand"><img src="../images/logo.svg" alt="" width="40" height="40"> Lugano</a>
+    <nav>
+      <a href="#historia">História</a>
+      <a href="#favoritas">Menu</a>
+      <a href="../personalizar.html">Monte a sua</a>
+      <a href="tel:+351276325294" class="call">Ligar</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <span class="stamp">Voltamos em janeiro!</span>
+      <p class="hand">Pizzaria · Café · Chaves</p>
+      <h1>A pizzaria da família, em Chaves.</h1>
+      <p>Pizzas feitas no momento, com o carinho de sempre. Estivemos em pausa,
+         mas a Lugano não fechou: estamos a preparar o regresso.</p>
+      <a href="tel:+351276325294" class="button button-red">Ligar 276 325 294</a>
+      <a href="#favoritas" class="button">Ver o menu</a>
+    </div>
+    <div class="snapshot">
+      <img src="../images/pizza-lugano.jpg" alt="Pizza Lugano">
+      <span class="hand">a nossa pizza Lugano</span>
+    </div>
+  </section>
+
+  <!-- Story placeholder text is general but true; the family can add details later -->
+  <section class="story" id="historia">
+    <div class="story-inner">
+      <p class="hand">A nossa história</p>
+      <blockquote>“Muitos dos nossos clientes já são da casa, e é por eles que fazemos o que fazemos.”</blockquote>
+      <p>A Lugano é uma pizzaria e café de família, em Chaves. A ideia sempre foi simples:
+         pizzas feitas no momento, com bons ingredientes e o tempo certo de forno.</p>
+      <div class="timeline">
+        <div class="moment"><h3>O início</h3><p>Abrimos portas em Chaves com uma ideia simples: boa pizza, feita na hora.</p></div>
+        <div class="moment"><h3>A pausa</h3><p>Fizemos uma pausa por uns tempos. Obrigado pela paciência de todos.</p></div>
+        <div class="moment"><h3>O regresso</h3><p>Voltamos em janeiro, com as pizzas de sempre. Até já!</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="favourites" id="favoritas">
+    <p class="hand">As preferidas</p>
+    <h2>Da nossa cozinha</h2>
+    <div class="fav-grid">
+      <div class="fav">
+        <img src="../images/pizza-lugano.jpg" alt="Pizza Lugano">
+        <h3>7 · Lugano · 11,00 €</h3>
+        <p>Chouriço, bacon, pimentos, ovo e azeitonas. A pizza com o nosso nome.</p>
+        <a href="../personalizar.html?pizza=7" style="color:var(--red);font-weight:600">Personalizar →</a>
+      </div>
+      <div class="fav">
+        <img src="../images/pizza-quattro-stagione.jpg" alt="Pizza Quattro Stagione">
+        <h3>4 · Quattro Stagione · 11,00 €</h3>
+        <p>Fiambre, pimentos, cogumelos, alcachofra e orégãos.</p>
+        <a href="../personalizar.html?pizza=4" style="color:var(--red);font-weight:600">Personalizar →</a>
+      </div>
+      <div class="fav">
+        <div class="no-photo">foto em breve</div>
+        <h3>22 · Especial Lugano · 14,50 €</h3>
+        <p>Fiambre, linguiça, miolo de camarão, lagosta e orégãos.</p>
+        <a href="../personalizar.html?pizza=22" style="color:var(--red);font-weight:600">Personalizar →</a>
+      </div>
+    </div>
+    <p style="margin-top:40px"><a href="../menu.html" class="button">Ver as 24 pizzas</a></p>
+  </section>
+
+
+  <!-- Link to the pizza builder with the 3D animation (personalizar.html) -->
+  <section class="builder-cta">
+    <p class="cta-label">Monte a sua pizza</p>
+    <h2>À sua maneira</h2>
+    <p>Escolha uma pizza, retire o que não quer e junte suplementos. Veja os ingredientes a cair na pizza
+       e o preço a atualizar sozinho. Depois é só ligar.</p>
+    <a href="../personalizar.html" class="cta-button">Experimentar</a>
+  </section>
+
+  <section class="visit">
+    <div><h3>Onde estamos</h3><p>Edif. Mestre de Avis, Av. Nuno Álvares, Loja 6, 5400-419 Chaves</p></div>
+    <div><h3>Horário</h3><p>Quarta a domingo, 11h30 – 22h30. Segunda e terça: descanso.</p></div>
+    <div><h3>Encomendas</h3><p><a href="tel:+351276325294">276 325 294</a> · Só numerário</p></div>
+  </section>
+
+  <footer>Feito com carinho em Chaves · © 2026 Pizzaria Lugano</footer>
+</body>
+</html>

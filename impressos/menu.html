@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-no-auto-language>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu para imprimir · Pizzaria Lugano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="impressos.css">
+  <link rel="stylesheet" href="../traducoes/idioma.css">
+</head>
+<body>
+  <!-- Only on screen: how to print -->
+  <div class="toolbar">
+    <strong>Menu para imprimir (A4, frente e verso).</strong>
+    Imprima em A4, frente e verso, de preferência em papel mais grosso.
+    Os preços e as pizzas vêm do <code>menu-data.js</code>, por isso estão sempre atualizados.
+    <br>Idioma do menu: <span class="language-switcher"></span>
+    <br><button type="button" onclick="window.print()">Imprimir</button>
+  </div>
+
+  <!-- FRONT: all pizzas -->
+  <section class="sheet">
+    <header class="menu-header">
+      <img src="../images/logo-v2.svg" alt="Logótipo da Pizzaria Lugano">
+      <div>
+        <h1>Lugano</h1>
+        <p data-i18n="tagline">Pizzaria · Café · Chaves</p>
+      </div>
+      <div class="phone"><span data-i18n="orders">Encomendas</span><strong data-i18n="phone">276 325 294</strong></div>
+    </header>
+    <h2 class="sheet-title" data-i18n="ourPizzas">As nossas pizzas</h2>
+    <div class="pizza-columns" id="pizza-columns"></div>
+    <p class="sheet-note"><span class="veg">V</span> <span data-i18n="vegetarianShort">vegetariana</span> · <span data-i18n="pricesNote">Preços com IVA incluído · Retirar ingredientes não tem custo</span></p>
+  </section>
+
+  <!-- BACK: supplements, how to order, QR code -->
+  <section class="sheet">
+    <header class="menu-header">
+      <img src="../images/logo-v2.svg" alt="">
+      <div>
+        <h1>Lugano</h1>
+        <p data-i18n="tagline">Pizzaria · Café · Chaves</p>
+      </div>
+      <div class="phone"><span data-i18n="orders">Encomendas</span><strong data-i18n="phone">276 325 294</strong></div>
+    </header>
+    <h2 class="sheet-title" data-i18n="supplements">Suplementos</h2>
+    <div class="extras-columns" id="extras-columns"></div>
+    <p class="sheet-note" data-i18n="supplementsNote">Cada suplemento acresce ao preço da pizza · Restantes suplementos: 1,50 €</p>
+
+    <div class="back-bottom">
+      <div class="info">
+        <h3 data-i18n="howToOrder">Como encomendar</h3>
+        <p data-i18n-html="howToOrderHtml">Ligue para o <strong>276 325 294</strong>, diga o número da pizza e as alterações que quiser. Depois é só passar para levantar.</p>
+        <h3 data-i18n="hours">Horário</h3>
+        <p data-i18n-html="hoursHtml">Quarta a domingo, 11h30 – 22h30<br>Segunda e terça: descanso semanal</p>
+        <h3 data-i18n="whereWeAre">Onde estamos</h3>
+        <p>Edif. Mestre de Avis, Av. Nuno Álvares, Loja 6<br>5400-419 Chaves</p>
+        <p data-i18n-html="paymentHtml"><strong>Só numerário</strong> · Alergias ou intolerâncias? Diga-nos ao encomendar.<br>
+           Recipientes para levar: preço na loja.</p>
+      </div>
+      <div class="qr-box">
+        <div class="qr" aria-label="Código QR"></div>
+        <strong data-i18n="seeUsOnline">Veja-nos online</strong>
+        <small data-i18n="pointCamera">Aponte a câmara do telemóvel</small>
+        <span class="qr-link"></span>
+      </div>
+    </div>
+  </section>
+
+  <script src="../menu-data.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="../traducoes/ingredientes.js"></script>
+  <script src="../traducoes/textos.js"></script>
+  <script src="../traducoes/idioma.js"></script>
+  <script src="qr-config.js"></script>
+  <script src="menu-impresso.js"></script>
+</body>
+</html>

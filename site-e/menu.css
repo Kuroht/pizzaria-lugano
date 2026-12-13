@@ -1,0 +1,202 @@
+/* Version E · menu rows: number | name + ingredients | price, with thin rules between them.
+   The rows are built by comum/site.js (createDish). Used on the menu page and the home teaser. */
+
+.dish-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.dish {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 16px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.dish-number {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.dish-name {
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+
+.dish-tag {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 1px 8px;
+  border: 1px solid #1e7a3c;
+  color: #1e7a3c;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.dish-ingredients {
+  margin: 4px 0 6px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.dish-link {
+  color: var(--red);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.dish-link:hover {
+  text-decoration: underline;
+}
+
+.dish-price {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- Menu page ---------- */
+.menu-note {
+  max-width: 720px;
+  margin: -24px 0 32px;
+  color: var(--muted);
+}
+
+.menu-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.search-label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.search-input {
+  width: min(420px, 100%);
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  font: inherit;
+}
+
+/* Quick links to each group: stay under the header while scrolling */
+.category-links {
+  position: sticky;
+  top: 70px;
+  z-index: 10;
+  display: flex;
+  gap: 24px;
+  margin: 24px 0 8px;
+  padding: 12px 0;
+  overflow-x: auto; /* on phones the links slide sideways */
+  background: #fff;
+  border-bottom: 1px solid var(--rule);
+  white-space: nowrap;
+}
+
+.category-links a {
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.category-links a:hover {
+  color: var(--red);
+}
+
+.menu-group {
+  margin-top: 56px;
+  scroll-margin-top: 140px; /* the header + quick links sit on top */
+}
+
+.menu-group-title {
+  margin: 0 0 16px;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+}
+
+.menu-empty {
+  margin-top: 32px;
+  color: var(--muted);
+}
+
+.menu-teaser-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  margin-top: 32px;
+}
+
+@media (max-width: 600px) {
+  .dish {
+    grid-template-columns: 1fr auto;
+  }
+
+  .dish-number {
+    grid-column: 1 / -1;
+  }
+
+  .category-links {
+    top: 62px;
+  }
+}
+
+/* ---------- Printing the menu on paper ---------- */
+@media print {
+  .site-header,
+  .site-footer,
+  .menu-tools,
+  .category-links,
+  .dish-link,
+  .skip-link,
+  .print-hide {
+    display: none !important;
+  }
+
+  body {
+    color: #000;
+    font-size: 11pt;
+  }
+
+  .section {
+    padding: 0;
+  }
+
+  .section-head {
+    margin-bottom: 16px;
+  }
+
+  .menu-group {
+    margin-top: 20px;
+    break-inside: avoid;
+  }
+
+  .dish {
+    padding: 6px 0;
+    break-inside: avoid;
+  }
+
+  .dish-name {
+    font-size: 13pt;
+  }
+
+  .dish-ingredients,
+  .dish-number {
+    color: #333;
+  }
+}

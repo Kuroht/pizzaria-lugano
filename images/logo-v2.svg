@@ -1,0 +1,17 @@
+<!-- Lugano logo, version 2: a round seal. The text follows the circle; a big "L" sits in the middle. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Pizzaria Lugano, Chaves">
+  <defs>
+    <!-- The circle the text is written along -->
+    <path id="text-ring" d="M100,100 m-75,0 a75,75 0 1,1 150,0 a75,75 0 1,1 -150,0"/>
+  </defs>
+  <circle cx="100" cy="100" r="98" fill="#a3291c"/>
+  <circle cx="100" cy="100" r="91" fill="none" stroke="#fbf8f3" stroke-width="1.2"/>
+  <text font-family="Georgia, serif" font-size="15" fill="#fbf8f3">
+    <textPath href="#text-ring" textLength="465" lengthAdjust="spacing">PIZZARIA · CAFÉ · LUGANO · CHAVES ·</textPath>
+  </text>
+  <circle cx="100" cy="100" r="58" fill="#fbf8f3"/>
+  <text x="100" y="124" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="68" fill="#a3291c">L</text>
+  <circle cx="86" cy="138" r="2.5" fill="#a3291c"/>
+  <circle cx="100" cy="140" r="2.5" fill="#a3291c"/>
+  <circle cx="114" cy="138" r="2.5" fill="#a3291c"/>
+</svg>

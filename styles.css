@@ -1,0 +1,1072 @@
+/* Colours and fonts used across the page. Change them here to restyle everything. */
+:root {
+  --red: #c62f22;
+  --red-dark: #9e2219;
+  --gold: #e9b44c;
+  --dark: #1c120d;
+  --cream: #fbf5ec;
+  --card: #ffffff;
+  --text: #2b2118;
+  --muted: #6b5d50;
+  --line: #eadfce;
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-body: "Inter", Arial, sans-serif;
+
+  /* Parts that change between design styles (see themes.css). These are the "Forno" style. */
+  --header-bg: rgba(251, 245, 236, 0.95);
+  --hero-bg: radial-gradient(circle at 70% 50%, #5a1d14 0%, var(--dark) 60%); /* warm glow behind the pizza */
+  --hero-text: var(--cream);
+  --hero-accent: var(--gold);
+  --stage-bg: radial-gradient(circle, #5a1d14 0%, var(--dark) 70%);
+  --stage-text: var(--cream);
+  --badge-bg: var(--gold);
+  --badge-text: var(--dark);
+  --footer-link: var(--gold);
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px; /* so the sticky header doesn't cover section titles */
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  line-height: 1.15;
+}
+
+a {
+  color: var(--red);
+}
+
+/* Light touch-up for phone photos: a bit brighter and more colourful */
+.photo-boost {
+  filter: brightness(1.06) contrast(1.06) saturate(1.15);
+}
+
+/* Small uppercase label above headings */
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--red);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-block;
+  padding: 12px 26px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  transition: transform 0.15s, background 0.15s;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button-red {
+  background: var(--red);
+  color: #fff;
+}
+
+.button-red:hover {
+  background: var(--red-dark);
+}
+
+.button-ghost {
+  border-color: var(--hero-text);
+  color: var(--hero-text);
+}
+
+/* ---------- Header (stays at the top while scrolling) ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 20px;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-header nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.site-header nav a:not(.button) {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-header nav a:not(.button):hover {
+  color: var(--red);
+}
+
+.header-call {
+  padding: 8px 20px;
+}
+
+/* ---------- Hero: dark background, text left, spinning pizza right ---------- */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  padding: 64px 20px;
+  color: var(--hero-text);
+  /* warm glow behind the pizza */
+  background: var(--hero-bg);
+}
+
+.hero-text {
+  max-width: 460px;
+}
+
+.hero .eyebrow {
+  color: var(--hero-accent);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(3.5rem, 12vw, 6.5rem);
+  font-weight: 900;
+}
+
+.hero-tagline {
+  margin: 8px 0 28px;
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.status-pill {
+  display: inline-block;
+  margin: 0 0 20px;
+  padding: 6px 14px;
+  background: transparent;
+  border: 1px solid var(--hero-accent);
+  border-radius: 999px;
+  color: var(--hero-accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* The circle crops the photo to just the pizza; the img inside spins */
+.hero-pizza {
+  width: min(380px, 78vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.hero-pizza img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 52% 44%;
+  transform: scale(1.28);
+  animation: spin 40s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: scale(1.28) rotate(0deg); }
+  to { transform: scale(1.28) rotate(360deg); }
+}
+
+/* ---------- Notice card (overlaps the bottom of the hero) ---------- */
+.notice {
+  position: relative;
+  max-width: 820px;
+  margin: 8px auto 0;
+  padding: 24px 28px;
+  background: var(--card);
+  border-left: 6px solid var(--red);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.notice h2 {
+  margin: 0 0 8px;
+  color: var(--red);
+}
+
+.notice p {
+  margin: 0;
+}
+
+/* ---------- Four features ---------- */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 56px 20px 24px;
+  text-align: center;
+}
+
+.feature svg {
+  width: 44px;
+  height: 44px;
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.feature h3 {
+  margin: 8px 0 4px;
+  font-size: 1.25rem;
+}
+
+.feature p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ---------- Featured house pizza: photo left, text right ---------- */
+.featured {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  max-width: 1000px;
+  margin: 32px auto;
+  padding: 0 20px;
+}
+
+.featured img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+}
+
+.featured h2 {
+  margin: 0 0 12px;
+  font-size: 2.5rem;
+}
+
+.featured-price {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--red);
+}
+
+/* ---------- Shared section layout ---------- */
+.section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 56px 20px;
+}
+
+.section h2 {
+  margin: 0 0 12px;
+  font-size: 2.4rem;
+}
+
+.info {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Menu search ---------- */
+.search-label {
+  display: block;
+  margin-top: 20px;
+  font-weight: 600;
+}
+
+.search-input {
+  width: 100%;
+  max-width: 420px;
+  margin-top: 6px;
+  padding: 12px 16px;
+  font: inherit;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--red);
+}
+
+/* ---------- Menu cards ---------- */
+.menu-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  align-items: start;
+  gap: 18px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-item {
+  padding: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.menu-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+.menu-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  margin-bottom: 12px;
+  border-radius: 10px;
+}
+
+.menu-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.menu-item h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.menu-number {
+  color: var(--red);
+}
+
+.menu-ingredients {
+  margin: 4px 0 10px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.price {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* The home page preview fits 4 pizzas in one row on computers */
+#preview-list {
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+}
+
+/* Drawn pizza on cards without a photo */
+.menu-art {
+  aspect-ratio: 16 / 10;
+  margin-bottom: 12px;
+  padding: 10px;
+  background: #f3e6d0;
+  border-radius: 10px;
+}
+
+.menu-art .pizza-art {
+  width: auto;
+  height: 100%;
+  margin: 0 auto;
+}
+
+.card-link {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.card-link:hover {
+  text-decoration: underline;
+}
+
+/* Buttons under the home page preview */
+.section-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.button-outline-red {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.page-title {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 6vw, 2.8rem);
+}
+
+/* Current page in the header */
+.site-header nav a[aria-current="page"] {
+  color: var(--red);
+}
+
+/* ---------- Drawn pizza (pizza-art.js) and its animations ---------- */
+.pizza-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Sauce and cheese fade away when removed */
+.pizza-art .layer {
+  transition: opacity 0.4s;
+}
+
+.pizza-art .layer.is-off {
+  opacity: 0;
+}
+
+/* Each topping piece drops onto the pizza with a little bounce */
+.pizza-art .piece {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: drop-in 0.5s cubic-bezier(0.3, 1.4, 0.6, 1) both;
+}
+
+/* Removed toppings lift off (all at once, ignoring the stagger delay) */
+.pizza-art .topping.leaving .piece {
+  animation: lift-off 0.3s ease-in forwards;
+  animation-delay: 0s !important;
+}
+
+/* Pizzas on menu cards stay still */
+.pizza-art.is-static .piece {
+  animation: none;
+}
+
+@keyframes drop-in {
+  from { opacity: 0; transform: translateY(-40px) scale(1.8); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes lift-off {
+  to { opacity: 0; transform: translateY(-30px) scale(1.5); }
+}
+
+/* ---------- 3D pizza (pizza-3d.js) ---------- */
+.pizza-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y; /* on phones: swipe sideways turns the pizza, up/down still scrolls */
+}
+
+/* In 3D the banner pizza has no photo, circle crop or shadow box */
+.hero-pizza.is-3d {
+  border-radius: 0;
+  overflow: visible;
+  box-shadow: none;
+}
+
+.hero-pizza.is-3d img {
+  display: none;
+}
+
+.builder-art-wrap.is-3d .pizza-canvas {
+  cursor: grab;
+}
+
+.drag-hint {
+  display: none;
+  margin: 8px 0 0;
+  color: var(--stage-text);
+  font-size: 0.85rem;
+  text-align: center;
+  opacity: 0.7;
+}
+
+.builder-art-wrap.is-3d .drag-hint {
+  display: block;
+}
+
+/* ---------- "Monte a sua pizza" page ---------- */
+.builder {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px 64px;
+}
+
+/* The pizza stays in view while scrolling through the options */
+.builder-art-wrap {
+  position: sticky;
+  top: 80px;
+  z-index: 5;
+  padding: 28px;
+  background: var(--stage-bg);
+  border-radius: 20px;
+}
+
+#builder-art {
+  width: min(420px, 100%);
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+
+.builder-price {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 6px 16px;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  font-size: 1.2rem;
+  font-weight: 700;
+  border-radius: 999px;
+}
+
+.builder-panel fieldset {
+  margin: 16px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.builder-panel legend,
+.builder-subtitle {
+  margin: 0 0 6px;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.builder-subtitle {
+  margin-top: 28px;
+  font-size: 1.5rem;
+}
+
+/* Pill-shaped checkboxes */
+.option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 6px 4px 0;
+  padding: 6px 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.option input {
+  margin: 0;
+  accent-color: var(--red);
+}
+
+.option:has(input:checked) {
+  background: #fdeceb;
+  border-color: var(--red);
+}
+
+/* Removed ingredients look crossed out */
+.remove-options .option:not(:has(input:checked)) {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+
+.option-price {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.builder-summary {
+  margin-top: 32px;
+  padding: 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+#builder-summary {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* ---------- Hours, contacts and map ---------- */
+.visit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 32px;
+  margin-top: 20px;
+}
+
+.hours {
+  width: 100%;
+  margin-bottom: 16px;
+  border-collapse: collapse;
+}
+
+.hours th,
+.hours td {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.hours td {
+  text-align: right;
+}
+
+.map {
+  width: 100%;
+  min-height: 360px;
+  border: 0;
+  border-radius: 14px;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding: 40px 20px 96px; /* extra bottom space so the phone call button doesn't cover it */
+  text-align: center;
+  background: var(--dark);
+  color: var(--cream);
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.footer-links a {
+  color: var(--footer-link);
+}
+
+/* ---------- Floating call button (phones only) ---------- */
+.call-fab {
+  display: none;
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 20;
+  padding: 14px 24px;
+  background: var(--red);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Fade-in on scroll (the class is added by reveal.js) ---------- */
+.reveal-ready .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal-ready .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 700px) {
+  .header-call {
+    display: none;
+  }
+
+  .site-header nav {
+    gap: 12px;
+  }
+
+  .call-fab {
+    display: block;
+  }
+
+  .featured,
+  .visit-grid,
+  .builder {
+    grid-template-columns: 1fr;
+  }
+
+  /* On phones the pizza stays small at the top while you scroll the options */
+  .builder {
+    gap: 20px;
+    padding-top: 16px;
+  }
+
+  .builder-art-wrap {
+    top: 58px;
+    padding: 12px;
+  }
+
+  #builder-art {
+    width: 190px;
+  }
+
+  /* Small screens: hide the word next to the logo to fit the links */
+  .logo span {
+    display: none;
+  }
+
+  .notice {
+    margin: 8px 16px 0;
+  }
+}
+
+/* Visitors who turned on "reduce motion" get no spinning or hover movement */
+@media (prefers-reduced-motion: reduce) {
+  .hero-pizza img {
+    animation: none;
+  }
+
+  .button,
+  .menu-item,
+  .pizza-art .layer {
+    transition: none;
+  }
+
+  .pizza-art .piece,
+  .pizza-art .topping.leaving .piece {
+    animation: none;
+  }
+}
+
+/* ---------- Our story ---------- */
+.history {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.history-logo {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* Text still to be filled in: dashed box so it's obvious */
+.placeholder {
+  padding: 8px 12px;
+  border: 1px dashed var(--muted);
+  border-radius: 8px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ---------- Reopening status ---------- */
+.countdown {
+  margin-top: 10px;
+  color: var(--red);
+  font-weight: 600;
+}
+
+.open-status {
+  display: inline-block;
+  padding: 4px 12px;
+  background: #fdeceb;
+  border-radius: 999px;
+  color: var(--red);
+  font-weight: 600;
+}
+
+.open-status.is-open {
+  background: #e6f4ea;
+  color: #1e7a3c;
+}
+
+.status-pill.is-open {
+  border-color: #6fdc8c;
+  color: #6fdc8c;
+}
+
+/* ---------- Gallery ---------- */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.gallery-item {
+  padding: 0;
+  overflow: hidden;
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+  cursor: zoom-in;
+}
+
+.gallery-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+.gallery-dialog {
+  max-width: min(900px, 92vw);
+  padding: 12px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.gallery-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.gallery-dialog img {
+  display: block;
+  max-width: 100%;
+  max-height: 75vh;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+
+.gallery-dialog p {
+  margin: 8px 0 0;
+  text-align: center;
+}
+
+.gallery-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 40px;
+  height: 40px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 1.5rem;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* ---------- Reviews ---------- */
+.review-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.review-card {
+  margin: 0;
+  padding: 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.review-card blockquote {
+  margin: 0 0 12px;
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+}
+
+.review-card figcaption {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.section-buttons-left {
+  justify-content: flex-start;
+  margin-top: 12px;
+}
+
+/* ---------- FAQ ---------- */
+.faq details {
+  max-width: 760px;
+  margin-bottom: 10px;
+  padding: 14px 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.faq summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.faq details p {
+  margin: 10px 0 0;
+}
+
+/* ---------- WhatsApp share button (builder) ---------- */
+.button-whatsapp {
+  background: #25d366;
+  color: #ffffff;
+}
+
+.builder-summary .button {
+  margin: 4px 8px 4px 0;
+}
+
+@media (max-width: 700px) {
+  .history {
+    grid-template-columns: 1fr;
+  }
+
+  .history-logo {
+    max-width: 180px;
+  }
+}
+
+/* ---------- Big real photo in the banner ---------- */
+.hero-photo {
+  width: min(440px, 88vw);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Key info strip under the banner ---------- */
+.info-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px 20px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  color: var(--text);
+  text-decoration: none;
+  border-radius: var(--radius);
+}
+
+a.info-item:hover {
+  background: var(--card);
+}
+
+.info-item svg {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.info-item strong {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- Menu page: groups ---------- */
+/* Quick links to each group; they stay visible under the header while scrolling */
+.category-links {
+  position: sticky;
+  top: 57px;
+  z-index: 5;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto; /* on phones the links scroll sideways instead of wrapping */
+  margin: 16px -20px 0;
+  padding: 10px 20px;
+  background: var(--cream);
+}
+
+.category-links a {
+  flex-shrink: 0;
+  padding: 6px 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.category-links a:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.menu-category {
+  scroll-margin-top: 120px; /* so the sticky header and links don't cover the group title */
+}
+
+.menu-category h2 {
+  margin: 36px 0 0;
+  font-size: 1.8rem;
+}
+
+.tag-vegetarian {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 10px;
+  background: #e6f4ea;
+  border-radius: 999px;
+  color: #1e7a3c;
+  font-size: 0.8rem;
+  font-weight: 600;
+}

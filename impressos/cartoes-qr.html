@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-no-auto-language>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cartões QR para imprimir · Pizzaria Lugano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="impressos.css">
+  <link rel="stylesheet" href="../traducoes/idioma.css">
+</head>
+<body>
+  <!-- Only on screen: how to print -->
+  <div class="toolbar">
+    <strong>Cartões QR (4 por folha A4).</strong>
+    Imprima, corte pelas linhas tracejadas e coloque nas mesas, na porta ou nas caixas de pizza.
+    <br>Idioma dos cartões: <span class="language-switcher"></span>
+    <br><button type="button" onclick="window.print()">Imprimir</button>
+  </div>
+
+  <section class="sheet">
+    <div class="card-grid" id="card-grid"></div>
+  </section>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="../traducoes/ingredientes.js"></script>
+  <script src="../traducoes/textos.js"></script>
+  <script src="../traducoes/idioma.js"></script>
+  <script src="qr-config.js"></script>
+  <script>
+    // Four identical cards, then the QR codes are drawn inside them.
+    const cardHtml = `
+      <div class="card">
+        <img src="../images/logo-v2.svg" alt="">
+        <h2>Lugano</h2>
+        <p class="tagline" data-i18n="tagline">Pizzaria · Café · Chaves</p>
+        <div class="qr" aria-label="Código QR"></div>
+        <p class="call"><span data-i18n="orders">Encomendas</span>: <span data-i18n="phone">276 325 294</span></p>
+        <p class="details" data-i18n="hoursShort">Quarta a domingo · 11h30 – 22h30</p>
+        <span class="qr-link"></span>
+      </div>`;
+    document.getElementById("card-grid").innerHTML = cardHtml.repeat(4);
+    applyPageTranslations();
+    drawQrCodes();
+  </script>
+</body>
+</html>
