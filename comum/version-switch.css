@@ -1,0 +1,49 @@
+/* The floating "Versão D · E" pill (comum/version-switch.js). It has its own neutral colours
+   so it looks the same on both designs and clearly isn't part of either one. */
+.version-switch {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: rgba(20, 20, 20, 0.88);
+  border-radius: 999px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  font: 600 0.78rem/1 system-ui, sans-serif;
+}
+
+.version-switch-label {
+  padding: 0 8px 0 10px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.version-switch a {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: #fff;
+  text-decoration: none;
+}
+
+.version-switch a:hover,
+.version-switch a:focus-visible {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* The version you're looking at right now */
+.version-switch a[aria-current="page"] {
+  background: #fff;
+  color: #141414;
+}
+
+/* Never on paper (the menu page can be printed) */
+@media print {
+  .version-switch {
+    display: none;
+  }
+}

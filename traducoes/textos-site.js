@@ -36,6 +36,9 @@ Object.assign(textTranslations, {
     fr: "Confidentialité · Pizzaria Lugano · Chaves",
   },
 
+  // ---------- Floating D/E switch (comum/version-switch.js), only while comparing designs ----------
+  siteVersion: { pt: "Versão", en: "Version", es: "Versión", it: "Versione", fr: "Version" },
+
   // ---------- Home: first screen ----------
   backInJanuary: { pt: "Voltamos em janeiro!", en: "Back in January!", es: "¡Volvemos en enero!", it: "Torniamo a gennaio!", fr: "De retour en janvier !" },
   closedBackInJanuary: {
