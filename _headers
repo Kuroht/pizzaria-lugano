@@ -1,0 +1,5 @@
+# Cloudflare Pages settings for every page.
+# "noindex" keeps Google from listing the site while it still has placeholders
+# and two test versions. Delete these lines when the site is ready to launch.
+/*
+  X-Robots-Tag: noindex
