@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pizzaria Lugano · Chaves</title>
+  <meta name="description" content="Pizzaria Lugano, pizzaria e café em Chaves. Veja o menu, personalize a sua pizza e ligue para encomendar.">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <!-- Fonts: Playfair Display + Inter (Forno), Lora (Clássico), Poppins (Moderno).
+       Once a style is chosen, the unused fonts can be removed from this link. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Lora:wght@400;600&family=Playfair+Display:wght@700;900&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="themes.css">
+  <!-- Style switcher (temporary, for choosing a design). In <head> so the page doesn't flash. -->
+  <script src="theme.js"></script>
+</head>
+<body>
+
+  <!-- Top bar: logo, links and a call button (the button hides on phones) -->
+  <header class="site-header">
+    <a href="original.html" class="logo"><img src="images/logo.svg" alt="" width="40" height="40"> <span>Lugano</span></a>
+    <nav>
+      <a href="menu.html">Menu</a>
+      <a href="personalizar.html">Monte a sua</a>
+      <a href="#visite">Contactos</a>
+      <a href="tel:+351276325294" class="button button-red header-call">Ligar</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero: status badge, name, buttons and a big real photo of a Lugano pizza -->
+    <section id="inicio" class="hero">
+      <div class="hero-text">
+        <!-- status.js updates this text by itself (countdown, then "Aberto agora / Fechado agora") -->
+        <p class="status-pill" id="status-pill">Temporariamente encerrado · voltamos em janeiro</p>
+        <p class="eyebrow">Pizzaria · Café em Chaves</p>
+        <h1>Lugano</h1>
+        <p class="hero-tagline">24 pizzas feitas no momento. E a sua pode ser à sua maneira.</p>
+        <div class="hero-buttons">
+          <a href="menu.html" class="button button-red">Ver o menu</a>
+          <a href="tel:+351276325294" class="button button-ghost">276 325 294</a>
+        </div>
+      </div>
+      <img src="images/pizza-quattro-stagione.jpg" alt="Pizza Quattro Stagione acabada de sair do forno" class="hero-photo photo-boost">
+    </section>
+
+    <!-- Key info strip: the four things most visitors look for first -->
+    <section class="info-strip" aria-label="Informações principais">
+      <a href="#visite" class="info-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <span><strong>Morada</strong>Av. Nuno Álvares, Loja 6, Chaves</span>
+      </a>
+      <a href="#visite" class="info-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span><strong>Horário</strong>Qua a Dom · 11h30 – 22h30</span>
+      </a>
+      <a href="tel:+351276325294" class="info-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        <span><strong>Encomendas</strong>276 325 294</span>
+      </a>
+      <div class="info-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+        <span><strong>Pagamento</strong>Só numerário</span>
+      </div>
+    </section>
+
+    <!-- Message for clients. status.js swaps "closed" for "open" by itself on REOPENING_DATE (site-data.js). -->
+    <section class="notice reveal" aria-label="Aviso">
+      <div id="notice-closed">
+        <h2>A Lugano não fechou!</h2>
+        <p>Estamos temporariamente encerrados, mas contamos voltar em <strong>janeiro</strong> com as pizzas de sempre.
+           Obrigado pela paciência e pelo carinho de todos. A data de reabertura será anunciada no
+           <a href="https://www.facebook.com/pizzarialugano08" target="_blank" rel="noopener">Facebook</a> e no
+           <a href="https://www.instagram.com/pizzarialugano08" target="_blank" rel="noopener">Instagram</a>.</p>
+        <p id="countdown" class="countdown" hidden></p>
+      </div>
+      <div id="notice-open" hidden>
+        <h2>Estamos de volta!</h2>
+        <p>Depois de uma pausa, a Lugano voltou a abrir. Obrigado a todos por esperarem por nós.</p>
+      </div>
+    </section>
+
+    <!-- Four short reasons to choose Lugano -->
+    <section class="features reveal" aria-label="Porquê a Lugano">
+      <div class="feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <h3>Feitas no momento</h3>
+        <p>Cada pizza vai ao forno quando a encomenda.</p>
+      </div>
+      <div class="feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+        <h3>À sua maneira</h3>
+        <p>Retire o que não quer e junte suplementos.</p>
+      </div>
+      <div class="feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>
+        <h3>Esplanada</h3>
+        <p>Coma cá dentro ou ao ar livre.</p>
+      </div>
+      <div class="feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <h3>Take-away</h3>
+        <p>Ligue, encomende e passe para levantar.</p>
+      </div>
+    </section>
+
+    <!-- Our story. TODO: this is a general text that is true but not personal yet. When the family
+         has time, add the real details: the year it opened, how it started and why the name "Lugano". -->
+    <section id="historia" class="section history reveal">
+      <div>
+        <p class="eyebrow">A nossa história</p>
+        <h2>Uma pizzaria de família em Chaves</h2>
+        <p>A Lugano é uma pizzaria e café de família, em Chaves. A ideia sempre foi simples:
+           pizzas feitas no momento, com bons ingredientes e o tempo certo de forno, servidas
+           como gostamos de as comer em casa.</p>
+        <p>O nosso menu tem 24 pizzas, das clássicas como a Marguerita e a Quattro Stagione
+           às da casa, como a Lugano e a Especial Lugano. E se preferir à sua maneira, é só pedir:
+           retiramos o que não gosta e juntamos o que quiser.</p>
+        <p>Muitos dos nossos clientes já são da casa, e é por eles que fazemos o que fazemos.
+           Depois de uma pausa, estamos a preparar o regresso com a vontade de sempre.
+           Obrigado a todos pelo carinho e pela paciência. Até já!</p>
+      </div>
+      <img src="images/logo.svg" alt="Logótipo da Pizzaria Lugano" class="history-logo" width="260" height="260">
+    </section>
+
+    <!-- The house pizza, shown big like a "featured product" -->
+    <section class="featured reveal">
+      <img src="images/pizza-lugano.jpg" alt="Pizza Lugano com chouriço, bacon, pimentos, ovo e azeitonas" class="photo-boost">
+      <div class="featured-text">
+        <p class="eyebrow">A pizza da casa</p>
+        <h2>Nº 7 · Lugano</h2>
+        <p>Chouriço, bacon, pimentos, ovo e azeitonas sobre molho de tomate e mozzarella.
+           A pizza com o nosso nome.</p>
+        <p class="featured-price">11,00 €</p>
+        <a href="personalizar.html?pizza=7" class="button button-red">Personalizar esta pizza</a>
+      </div>
+    </section>
+
+    <!-- Menu preview: a few pizzas (chosen in menu-data.js), then links to the full menu and the builder -->
+    <section id="menu" class="section reveal">
+      <p class="eyebrow">Do nosso menu</p>
+      <h2>Algumas das nossas pizzas</h2>
+      <ul id="preview-list" class="menu-list"></ul>
+      <noscript><p>Para ver o menu, ative o JavaScript ou ligue para 276 325 294.</p></noscript>
+      <div class="section-buttons">
+        <a href="menu.html" class="button button-red">Ver o menu completo (24 pizzas)</a>
+        <a href="personalizar.html" class="button button-outline-red">Monte a sua pizza</a>
+      </div>
+    </section>
+
+    <!-- Photo gallery: photos are listed in site-data.js, gallery.js builds the grid -->
+    <section id="galeria" class="section reveal">
+      <p class="eyebrow">Galeria</p>
+      <h2>Da nossa cozinha</h2>
+      <div id="gallery-grid" class="gallery-grid"></div>
+    </section>
+
+    <!-- Reviews: listed in site-data.js. Links are always shown, even with no reviews yet. -->
+    <section id="opinioes" class="section reveal">
+      <p class="eyebrow">Opiniões</p>
+      <h2>O que dizem os nossos clientes</h2>
+      <div id="review-list" class="review-list" hidden></div>
+      <p>Já nos visitou? Leia mais opiniões ou deixe a sua:</p>
+      <div class="section-buttons section-buttons-left">
+        <a href="https://www.tripadvisor.pt/Restaurant_Review-g315901-d5959200-Reviews-Pizzaria_Lugano-Chaves_Vila_Real_District_Northern_Portugal.html" target="_blank" rel="noopener" class="button button-outline-red">TripAdvisor</a>
+        <a href="https://www.facebook.com/pizzarialugano08" target="_blank" rel="noopener" class="button button-outline-red">Facebook</a>
+      </div>
+    </section>
+
+    <!-- Hours, contacts and map together -->
+    <section id="visite" class="section reveal">
+      <p class="eyebrow">Visite-nos</p>
+      <h2>Horário e contactos</h2>
+      <div class="visit-grid">
+        <div class="visit-info">
+          <!-- Shown by status.js once Lugano has reopened -->
+          <p id="open-status" class="open-status" hidden></p>
+          <table class="hours">
+            <tr><th scope="row">Quarta a Domingo</th><td>11h30 – 22h30</td></tr>
+            <tr><th scope="row">Segunda e Terça</th><td>Descanso semanal</td></tr>
+          </table>
+          <p><strong>Morada</strong><br>Edif. Mestre de Avis, Av. Nuno Álvares, Loja 6<br>5400-419 Chaves</p>
+          <p><strong>Telefone</strong><br><a href="tel:+351276325294">276 325 294</a>
+             <small>(chamada para a rede fixa nacional)</small></p>
+          <p><strong>Email</strong><br><a href="mailto:lugano08@sapo.pt">lugano08@sapo.pt</a></p>
+          <p><strong>Serviço</strong><br>Comer cá · Esplanada · Take-away · Só numerário</p>
+        </div>
+        <iframe
+          class="map"
+          title="Mapa da Pizzaria Lugano em Chaves"
+          src="https://www.google.com/maps?q=Avenida+Nuno+%C3%81lvares+loja+6,+5400-419+Chaves,+Portugal&output=embed"
+          loading="lazy"></iframe>
+      </div>
+    </section>
+
+    <!-- Frequently asked questions. <details> opens and closes without any JavaScript. -->
+    <section id="perguntas" class="section faq reveal">
+      <p class="eyebrow">Perguntas frequentes</p>
+      <h2>Dúvidas?</h2>
+      <details>
+        <summary>Como posso encomendar?</summary>
+        <p>Ligue para o <a href="tel:+351276325294">276 325 294</a> e diga a pizza que quer. Se a personalizou na página
+           <a href="personalizar.html">Monte a sua pizza</a>, basta ler o resumo. Depois é só passar para levantar.</p>
+      </details>
+      <details>
+        <summary>Aceitam Multibanco?</summary>
+        <p>Não. O pagamento é só em numerário.</p>
+      </details>
+      <details>
+        <summary>Posso alterar os ingredientes da pizza?</summary>
+        <p>Sim. Retirar ingredientes não tem custo e cada suplemento tem o seu preço.
+           Pode ver tudo e o preço final em <a href="personalizar.html">Monte a sua pizza</a>.</p>
+      </details>
+      <details>
+        <summary>Têm esplanada?</summary>
+        <p>Sim, pode comer cá dentro ou na esplanada.</p>
+      </details>
+      <details>
+        <summary>Qual é o horário?</summary>
+        <p>De quarta a domingo, das 11h30 às 22h30. Segunda e terça é o nosso descanso semanal.</p>
+      </details>
+      <details>
+        <summary>Os recipientes para levar são pagos?</summary>
+        <p>Sim, têm um pequeno custo. O preço está afixado na loja.</p>
+      </details>
+      <!-- Hidden by status.js once Lugano has reopened -->
+      <details id="faq-reopening">
+        <summary>Quando reabrem?</summary>
+        <p>Contamos voltar em janeiro. A data certa será anunciada no
+           <a href="https://www.facebook.com/pizzarialugano08" target="_blank" rel="noopener">Facebook</a> e no
+           <a href="https://www.instagram.com/pizzarialugano08" target="_blank" rel="noopener">Instagram</a>.</p>
+      </details>
+    </section>
+  </main>
+
+  <!-- Big view for gallery photos (opened by gallery.js) -->
+  <dialog id="gallery-dialog" class="gallery-dialog">
+    <button type="button" id="gallery-dialog-close" class="gallery-close" aria-label="Fechar">×</button>
+    <img id="gallery-dialog-image" src="" alt="">
+    <p id="gallery-dialog-caption"></p>
+  </dialog>
+
+  <footer class="site-footer">
+    <img src="images/logo.svg" alt="Logótipo da Pizzaria Lugano" width="72" height="72">
+    <p class="footer-links">
+      <a href="https://www.facebook.com/pizzarialugano08" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.instagram.com/pizzarialugano08" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tripadvisor.pt/Restaurant_Review-g315901-d5959200-Reviews-Pizzaria_Lugano-Chaves_Vila_Real_District_Northern_Portugal.html" target="_blank" rel="noopener">TripAdvisor</a>
+    </p>
+    <p>© 2026 Pizzaria Lugano · Chaves</p>
+  </footer>
+
+  <!-- Floating call button, only shown on phones -->
+  <a href="tel:+351276325294" class="call-fab">Ligar</a>
+
+  <!-- Data first, then the code that uses it -->
+  <script src="menu-data.js"></script>
+  <script src="pizza-art.js"></script>
+  <script src="menu-shared.js"></script>
+  <script src="menu.js"></script>
+  <script src="site-data.js"></script>
+  <script src="status.js"></script>
+  <script src="gallery.js"></script>
+  <script src="reviews.js"></script>
+  <script src="reveal.js"></script>
+</body>
+</html>
