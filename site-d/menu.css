@@ -167,9 +167,31 @@
   white-space: nowrap;
 }
 
+.category-links a {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
 .category-links a:hover {
   border-color: var(--red);
   color: var(--red);
+}
+
+/* The group on screen right now (set by comum/site.js while scrolling) */
+.category-links a[aria-current="location"] {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+/* Hovering a pizza on a computer turns its name red, like running a finger down the menu */
+.dish-name {
+  transition: color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .dish:hover .dish-name {
+    color: var(--red);
+  }
 }
 
 .menu-group {

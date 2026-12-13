@@ -1,0 +1,66 @@
+/* Menu page animations, shared by site versions D and E (each version's menu.css gives the look).
+   comum/site.js adds "menu-animations" to <html> and "is-visible" to each group as it scrolls in.
+   Without JavaScript, or with "reduce motion" turned on, none of this applies and the menu just shows. */
+
+/* Before its group is on screen, each pizza waits a little lower and see-through... */
+.menu-animations .menu-group .dish,
+.menu-animations .menu-group .menu-group-title {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+/* ...then slides up into place. --delay (set by site.js) makes them arrive one after the other. */
+.menu-animations .menu-group.is-visible .dish,
+.menu-animations .menu-group.is-visible .menu-group-title {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.5s ease var(--delay, 0ms),
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay, 0ms);
+}
+
+/* The quick links slide sideways on phones. Hide the scrollbar under them:
+   they can still be swiped, and the highlighted link moves into view by itself. */
+.category-links {
+  scrollbar-width: none;
+}
+
+.category-links::-webkit-scrollbar {
+  display: none;
+}
+
+/* The small pizza count after each group title */
+.menu-group-count {
+  display: inline-block;
+  margin-left: 6px;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.45em;
+  font-weight: 600;
+  vertical-align: super;
+}
+
+/* The "Personalizar →" link: the underline grows in from the left on hover */
+.dish-link {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  transition: background-size 0.25s ease;
+}
+
+.dish-link:hover,
+.dish-link:focus-visible {
+  background-size: 100% 1px;
+  text-decoration: none;
+}
+
+/* Paper never scrolls, so a group not reached yet would print invisible: always show everything */
+@media print {
+  .menu-animations .menu-group .dish,
+  .menu-animations .menu-group .menu-group-title {
+    opacity: 1;
+    transform: none;
+  }
+
+  .menu-group-count {
+    display: none;
+  }
+}
