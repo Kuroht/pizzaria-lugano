@@ -115,8 +115,35 @@
   text-decoration: none;
 }
 
+.category-links a {
+  position: relative;
+  transition: color 0.2s ease;
+}
+
 .category-links a:hover {
   color: var(--red);
+}
+
+/* The group on screen right now (set by comum/site.js): red, with a line that grows under it.
+   bottom: -13px puts the line exactly on the bar's bottom border (the bar has 12px padding). */
+.category-links a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -13px;
+  left: 0;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.category-links a[aria-current="location"] {
+  color: var(--red);
+}
+
+.category-links a[aria-current="location"]::after {
+  transform: scaleX(1);
 }
 
 .menu-group {
@@ -127,6 +154,31 @@
 .menu-group-title {
   margin: 0 0 16px;
   font-size: clamp(2rem, 4vw, 2.8rem);
+}
+
+/* Wide screens: two columns of pizzas, so the menu is half as long to scroll.
+   Only on the menu page; the home page teaser keeps one column. */
+@media (min-width: 1000px) {
+  .menu-group .dish-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 56px;
+  }
+
+  .menu-group .dish {
+    grid-template-columns: 48px 1fr auto;
+  }
+}
+
+/* Hovering a pizza on a computer turns its name red */
+.dish-name {
+  transition: color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .dish:hover .dish-name {
+    color: var(--red);
+  }
 }
 
 .menu-empty {
@@ -143,12 +195,14 @@
 }
 
 @media (max-width: 600px) {
+  /* Phones: a narrow number column instead of a line of its own, so rows stay short */
   .dish {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 44px 1fr auto;
+    gap: 10px;
   }
 
-  .dish-number {
-    grid-column: 1 / -1;
+  .dish-name {
+    font-size: 1.25rem;
   }
 
   .category-links {

@@ -87,9 +87,10 @@ function showMenuGroups() {
   const groupsElement = document.getElementById("menu-groups");
   if (!groupsElement) return;
 
+  // The small number after each title is how many pizzas the group has.
   groupsElement.innerHTML = menuCategories.map((group) => `
     <section class="menu-group" id="${group.id}">
-      <h2 class="menu-group-title">${groupName(group)}</h2>
+      <h2 class="menu-group-title">${groupName(group)} <span class="menu-group-count">${group.numbers.length}</span></h2>
       <ul class="dish-list">
         ${group.numbers.map((number) => createDish(pizzaList.find((pizza) => pizza.number === number))).join("")}
       </ul>
@@ -127,7 +128,81 @@ function setupMenuSearch() {
   });
 }
 
+// Visitors who turned on "reduce motion" in their phone/computer settings get no animations.
+function prefersLessMovement() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+// Menu page: when a group scrolls into view, its pizzas slide in one after the other.
+// The CSS for this is in comum/menu-motion.css; it only applies once the "menu-animations"
+// class is on <html>, so without JavaScript (or with reduced motion) everything just shows.
+function animateMenuGroups() {
+  const groups = document.querySelectorAll(".menu-group");
+  if (groups.length === 0 || prefersLessMovement() || !("IntersectionObserver" in window)) return;
+
+  document.documentElement.classList.add("menu-animations");
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target); // animate only the first time
+    });
+  }, { rootMargin: "0px 0px -10% 0px" });
+
+  groups.forEach((group) => {
+    // Each pizza waits a little longer than the one before (at most 8 steps, so long groups don't drag).
+    group.querySelectorAll(".dish").forEach((dish, index) => {
+      dish.style.setProperty("--delay", `${Math.min(index, 8) * 60}ms`);
+    });
+    observer.observe(group);
+  });
+}
+
+// Menu page: the quick link of the group on screen is highlighted while scrolling.
+// On phones the row of links also slides sideways so the highlighted one stays visible.
+function highlightCurrentGroup() {
+  const linkBar = document.getElementById("category-links");
+  if (!linkBar) return;
+  let currentGroupId = null;
+
+  // Highlights one link (and un-highlights the others).
+  function markCurrent(groupId) {
+    if (groupId === currentGroupId) return; // nothing changed: don't move the bar again
+    currentGroupId = groupId;
+    linkBar.querySelectorAll("a").forEach((link) => {
+      if (link.getAttribute("href") !== `#${groupId}`) {
+        link.removeAttribute("aria-current");
+        return;
+      }
+      link.setAttribute("aria-current", "location");
+      // scrollTo on the bar only (scrollIntoView would also move the whole page).
+      linkBar.scrollTo({ left: link.offsetLeft - 20, behavior: prefersLessMovement() ? "auto" : "smooth" });
+    });
+  }
+
+  // The current group is the last one whose top has passed a line 30% down the screen.
+  // At the very bottom of the page it's the last group, because a short last group
+  // might never reach that line. Hidden groups (filtered out by the search) are skipped.
+  function findCurrentGroup() {
+    const shownGroups = [...document.querySelectorAll(".menu-group:not([hidden])")];
+    if (shownGroups.length === 0) return;
+    const isAtBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (isAtBottom) {
+      markCurrent(shownGroups[shownGroups.length - 1].id);
+      return;
+    }
+    const line = window.innerHeight * 0.3;
+    const passedGroups = shownGroups.filter((group) => group.getBoundingClientRect().top <= line);
+    if (passedGroups.length > 0) markCurrent(passedGroups[passedGroups.length - 1].id);
+  }
+
+  findCurrentGroup();
+  window.addEventListener("scroll", findCurrentGroup, { passive: true });
+}
+
 watchHeaderScroll();
 setupMobileMenu();
 showMenuGroups();
 setupMenuSearch();
+animateMenuGroups();
+highlightCurrentGroup();
