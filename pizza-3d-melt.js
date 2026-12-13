@@ -20,7 +20,7 @@ const meltableEdges = {
 };
 
 // How much lower meltable toppings sit, so they look sunk into the cheese.
-const MELT_SINK = 0.012;
+const MELT_SINK = 0.02;
 
 // Adds 1–2 small blobs of melted cheese on the piece's edge.
 // Returns how much lower the piece should sit (0 for kinds that don't melt).
@@ -29,7 +29,7 @@ function addMeltedCheese(piece, kind, random) {
   if (!edge) return 0;
 
   const geometry = cached(geometryCache, "meltBlob", () => new THREE.SphereGeometry(0.07, 12, 8).scale(1, 0.25, 0.7));
-  const material = getMaterial("#efb54e", { roughness: 0.4 });
+  const material = getMaterial("#b87a2c", { roughness: 0.4 });
   const blobCount = 1 + Math.floor(random() * 2);
 
   for (let index = 0; index < blobCount; index++) {

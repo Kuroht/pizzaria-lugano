@@ -44,7 +44,7 @@ const toppingKinds = [
 const defaultKind = { kind: "herb" };
 
 // Top of the cheese: toppings rest just above this height.
-const CHEESE_TOP = 0.09;
+const CHEESE_TOP = 0.086; // a hair under the cheese relief, so pieces look pressed into it
 
 function findKind(name) {
   return toppingKinds.find((item) => item.keywords.some((keyword) => name.includes(keyword))) || defaultKind;

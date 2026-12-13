@@ -11,6 +11,7 @@ function createLinguicaTexture() {
     paintSpot(context, Math.random() * size, Math.random() * size, randomBetween(1.5, 3.5), [230, 180, 150], 0.85);
     paintSpot(context, Math.random() * size, Math.random() * size, randomBetween(1, 3), [35, 10, 5], 0.7);
   }
+  paintBakedRim(context, size);
   return canvasToTexture(canvas);
 }
 

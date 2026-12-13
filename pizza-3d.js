@@ -1,45 +1,16 @@
-// A 3D pizza made with three.js (loaded from a CDN in the HTML).
+// A 3D pizza made with three.js (loaded on demand by pizza-3d-loader.js).
 // Used in the home page banner and on the "Monte a sua pizza" page.
 // If 3D isn't possible (old phone, or three.js didn't load), createPizza3d returns null
 // and the page keeps its photo or 2D drawing instead.
-
-const DROP_HEIGHT = 2.5; // how far above the pizza toppings start falling
-const DROP_TIME = 700; // milliseconds
-const LEAVE_TIME = 300; // milliseconds
-const NO_OFFSET = { x: 0, y: 0, z: 0 };
-
-// Makes falling toppings bounce when they land (a standard easing formula).
-function easeOutBounce(progress) {
-  if (progress < 1 / 2.75) return 7.5625 * progress * progress;
-  if (progress < 2 / 2.75) return 7.5625 * (progress -= 1.5 / 2.75) * progress + 0.75;
-  if (progress < 2.5 / 2.75) return 7.5625 * (progress -= 2.25 / 2.75) * progress + 0.9375;
-  return 7.5625 * (progress -= 2.625 / 2.75) * progress + 0.984375;
-}
-
-// Renderer with realistic colours and soft shadows. Returns null if the device has no WebGL.
-function createRenderer() {
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  } catch (error) {
-    return null;
-  }
-  renderer.outputEncoding = THREE.sRGBEncoding;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; // film-like colours, like a photo
-  renderer.toneMappingExposure = 0.85; // a touch darker, so the cheese looks golden, not white
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  // Sharper on computers; a bit lighter on phones so they stay smooth.
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, IS_HIGH_QUALITY ? 2 : 1.5));
-  return renderer;
-}
 
 // settings: { allowDrag, float, slicePull } (each true/false)
 function createPizza3d(container, settings) {
   if (typeof THREE === "undefined") return null;
   // Treat colours as normal web (sRGB) colours, so they look natural. Must be set before any materials.
   THREE.ColorManagement.legacyMode = false;
-  const renderer = createRenderer();
+  const quality = getPizzaQuality();
+  const startTime = performance.now();
+  const renderer = createRenderer(quality);
   if (!renderer) return null;
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -48,11 +19,11 @@ function createPizza3d(container, settings) {
   container.appendChild(canvas);
 
   // Camera looks down at the pizza (on its board) at an angle.
-  const scene = new THREE.Scene();
+  const scene = createScene(renderer, quality);
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
-  camera.position.set(0, 6.3, 5.6);
+  camera.position.set(0, 5.6, 5.7); // lower and closer: the crust height and cheese shine read
   camera.lookAt(0, -0.2, 0);
-  const flickerOvenGlow = addLights(scene);
+  const lights = addLights(scene, quality);
 
   // The banner pizza has a slice cut out that lifts up (see pizza-3d-slice.js).
   const useSlicePull = settings.slicePull && !reduceMotion;
@@ -81,42 +52,7 @@ function createPizza3d(container, settings) {
   new IntersectionObserver((entries) => { isOnScreen = entries[0].isIntersecting; }).observe(container);
 
   const spin = setupSpin(canvas, settings.allowDrag, reduceMotion);
-  const dropTime = reduceMotion ? 1 : DROP_TIME;
-  const leaveTime = reduceMotion ? 1 : LEAVE_TIME;
-
-  // Puts a piece at its spot at height y, moved along with the slice if it sits on it.
-  function placePiece(piece, y) {
-    const data = piece.userData;
-    if (data.restingX === undefined) {
-      data.restingX = piece.position.x;
-      data.restingZ = piece.position.z;
-      data.isOnSlice = slicePull ? slicePull.contains(data.restingX, data.restingZ) : false;
-    }
-    const offset = data.isOnSlice ? slicePull.offset : NO_OFFSET;
-    piece.position.set(data.restingX + offset.x, y + offset.y, data.restingZ + offset.z);
-  }
-
-  // Moves every topping piece: falling ones drop and bounce, leaving ones rise and shrink.
-  function animateToppings(now) {
-    [...toppingsGroup.children].forEach((topping) => {
-      const leaveStart = topping.userData.leaveStart;
-      if (leaveStart) {
-        const progress = Math.min((now - leaveStart) / leaveTime, 1);
-        topping.children.forEach((piece) => {
-          placePiece(piece, piece.userData.restingY + progress * 1.2);
-          piece.scale.copy(piece.userData.baseScale).multiplyScalar(Math.max(1 - progress, 0.001));
-        });
-        if (progress >= 1) toppingsGroup.remove(topping);
-        return;
-      }
-      topping.children.forEach((piece) => {
-        const progress = (now - piece.userData.dropStart) / dropTime;
-        piece.visible = progress >= 0;
-        const landed = easeOutBounce(Math.min(Math.max(progress, 0), 1));
-        placePiece(piece, piece.userData.restingY + DROP_HEIGHT * (1 - landed));
-      });
-    });
-  }
+  const toppingMotion = createToppingMotion(toppingsGroup, slicePull, reduceMotion);
 
   // Sauce and cheese slowly fade towards their target (1 = shown, 0 = removed).
   function fadeLayers() {
@@ -144,12 +80,14 @@ function createPizza3d(container, settings) {
     }
     if (slicePull) slicePull.update(seconds);
     if (steam) steam.update(seconds, pizzaGroup.position.y);
-    if (!reduceMotion) flickerOvenGlow(seconds);
-    animateToppings(now);
+    if (!reduceMotion) lights.updateOvenGlow(seconds);
+    toppingMotion.animate(now);
     fadeLayers();
     renderer.render(scene, camera);
   }
   requestAnimationFrame(renderFrame);
+  startDebugLog(renderer, quality, performance.now() - startTime);
+  protectSlowDevices(renderer, quality);
 
   // Makes the pizza match a list of ingredients: new toppings drop in one after another,
   // removed ones lift away. keptList = the pizza's own ingredients still ticked.
